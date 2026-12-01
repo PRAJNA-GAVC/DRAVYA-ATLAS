@@ -1,70 +1,2904 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbf8f1">
-<title>GAVC Academic Hub — GAVC TVM Academic Club Calendar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#15130f;--muted:#68593f;--paper:#fcfaf4;--line:#e3d09b;--purple:#a87f20;--lav:#f6ecd0;--coral:#9e5b22;--mint:#7c6522;--gold:#b88d24;--gold-grad:linear-gradient(142deg,#e3c678 0%,#b88d24 48%,#8a6410 100%);--shadow:0 16px 40px rgba(138,103,20,.12);color-scheme:light}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Lora',Georgia,"Times New Roman",serif;color:var(--ink);background:#ffffff}button{font:inherit}.app{min-height:100svh;padding:clamp(14px,2.4vw,32px);background:radial-gradient(ellipse at 12% 0%,#fbf5e6 0,transparent 38%),radial-gradient(ellipse at 100% 100%,#f8f0d8 0,transparent 32%),#ffffff;container-type:inline-size}.shell{width:100%;max-width:1160px;margin:0 auto}.masthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;color:#7a5b14;font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}.header-contact{text-align:right}.contact-email{display:inline-block;margin-top:5px;color:#5c4e36;font-size:11px;text-decoration:none;letter-spacing:.01em}.contact-email:hover{color:var(--purple);text-decoration:underline}.eyebrow{color:#8a6410;text-transform:uppercase;font-size:11px;letter-spacing:.18em;font-weight:700;line-height:1.4}.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px;padding:0 4px}.title{margin:6px 0 0;font:700 clamp(26px,3.6vw,38px)/1.12 'Playfair Display','Cormorant Garamond',Georgia,"Times New Roman",serif;letter-spacing:-.02em;color:#111111}.subtitle{margin:0;color:var(--muted);font-size:14px}.add-cal{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--gold-grad);color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 8px 20px rgba(140,103,18,.22);white-space:nowrap}.add-cal:hover{filter:brightness(1.04)}.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:stretch}.day-modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.day-modal.open{display:flex}.modal-scrim{position:absolute;inset:0;background:rgba(20,17,12,.45);backdrop-filter:blur(5px)}.day-modal .day-card{position:relative;z-index:1;width:min(540px,100%);max-height:min(84vh,820px);min-height:0;overflow:auto;animation:modal-in .18s ease-out}.modal-close{width:36px;height:36px;flex:0 0 36px;border:1px solid var(--line);border-radius:50%;background:#ffffff;color:#141414;font-size:20px;cursor:pointer;display:grid;place-items:center}.event-list-view[hidden],.event-detail[hidden]{display:none}.event-detail{padding-top:14px}.detail-back{border:0;background:transparent;color:#8a6410;font:inherit;font-size:12px;font-weight:700;padding:6px 0 14px;cursor:pointer}.detail-title{margin:6px 0 10px;font:700 26px/1.2 'Playfair Display',Georgia,serif;color:#111111}.detail-meta{margin:0 0 14px;color:#68593f;font-size:13px;line-height:1.5}.detail-copy{color:#1f1d19;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.detail-location{margin:12px 0;color:#5c4e36;font-size:13px}.detail-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:12px 18px;border-radius:999px;background:var(--gold-grad);color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.03em;box-shadow:0 8px 20px rgba(140,103,18,.22)}.detail-add:hover{filter:brightness(1.04)}@keyframes modal-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}body.modal-open{overflow:hidden}.calendar-card,.day-card{border:1px solid #e2ce96;background:#fffdf8;backdrop-filter:blur(12px);border-radius:24px;box-shadow:var(--shadow)}.calendar-card{padding:clamp(14px,2vw,24px);border-radius:22px}.cal-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px;padding:0 2px}.month-label{font:700 clamp(20px,2.5vw,28px)/1.15 'Playfair Display','Cormorant Garamond',Georgia,serif;letter-spacing:-.015em;color:#111111;padding:2px 4px}.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav button,.today{display:inline-flex;align-items:center;justify-content:center;height:34px;border:1px solid var(--line);border-radius:999px;background:#ffffff;color:#141414;cursor:pointer;line-height:1;transition:background-color .15s ease,border-color .15s ease,color .15s ease}.nav button{width:38px;font-size:18px;padding:0;font-weight:700}.today{min-width:74px;padding:0 16px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:var(--gold-grad);color:#ffffff;border-color:#b88d24}.nav button:hover{background:var(--lav);border-color:#c6a856}.today:hover{filter:brightness(1.05)}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekdays{margin-bottom:8px;color:#8a6410;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.weekdays div{padding:6px 4px}.days{gap:clamp(4px,.8vw,8px);grid-auto-rows:clamp(48px,calc((100svh - 240px)/6),112px);align-items:stretch}.day{position:relative;box-sizing:border-box;width:100%;height:100%;min-height:0;padding:6px;border:1px solid #efe3c2;border-radius:16px;background:#ffffff;color:var(--ink);cursor:pointer;transition:.16s ease;display:grid;place-items:center;overflow:hidden}.day:hover{background:#fcf7ea;border-color:#cfa94b}.day.outside{background:#fcfaf5;border-color:#f3ead2;color:#b2a790}.day.selected{background:#fbf4e1;border-color:#b88d24;box-shadow:inset 0 0 0 1px #d9be76}.day-num{box-sizing:border-box;display:grid;place-items:center;flex:none;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;font-size:13px;line-height:1;font-weight:700;color:#141414}.day.outside .day-num{color:#b2a790;font-weight:500}.day.selected .day-num{background:#f2e2b8;color:#141414}.day.has-events .day-num{background:#f5ebd0;color:#141414;box-shadow:inset 0 0 0 1px #dec175}.day.today .day-num,.day.today.has-events .day-num,.day.today.selected .day-num{background:var(--gold-grad);color:#ffffff;box-shadow:0 4px 12px rgba(140,103,18,.28)}.marks{display:none!important}.day-card{padding:20px;display:flex;flex-direction:column;min-height:0}.day-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}.selected-date{font:700 26px/1.15 'Playfair Display',Georgia,serif;color:#111111}.selected-weekday{margin-top:6px;color:var(--muted);font-size:13px}.count{padding:7px 12px;border-radius:999px;background:var(--gold-grad);color:#ffffff;font-size:11px;font-weight:700;white-space:nowrap}.event-list{display:grid;gap:10px;overflow:auto;max-height:min(54vh,420px);padding:14px 4px 4px}.event{display:block;padding:13px 14px;border:1px solid #eadab0;border-radius:16px;background:#ffffff;color:inherit;text-decoration:none;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}.event:hover,.event:focus-visible{transform:translateY(-1px);border-color:#c4a147;box-shadow:0 8px 20px rgba(140,103,18,.12);outline:none}.event-head{display:flex;align-items:flex-start;gap:10px}.event-dot{flex:0 0 9px;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--gold)}.event-title{margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#111111}.event-time{margin:5px 0 0;color:#68593f;font-size:11px}.event-desc{margin:9px 0 0;color:#26231d;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.event-location{margin:8px 0 0;color:#68593f;font-size:11px}.add-event{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 12px;border-radius:999px;background:var(--gold-grad);color:#ffffff;text-decoration:none;font-size:11px;font-weight:700}.add-event:hover{filter:brightness(1.05)}.empty{display:grid;place-items:center;flex:1;min-height:120px;text-align:center;color:#68593f;font-size:13px;line-height:1.6;padding:16px}.empty-icon{display:block;margin-bottom:8px;color:#b88d24;font:28px 'Playfair Display',Georgia,serif}.status{position:fixed;left:50%;bottom:20px;transform:translate(-50%,18px);padding:11px 18px;border:1px solid #d9be76;border-radius:999px;background:#fffdf8;box-shadow:var(--shadow);color:#141414;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:5;max-width:calc(100vw - 24px);text-align:center}.status.show{opacity:1;transform:translate(-50%,0)}.loading{opacity:.6;pointer-events:none}.footer-note{margin:16px 8px 4px;text-align:center;color:#68593f;font-size:11px;line-height:1.5}
-@media(max-width:680px){
- .app{padding:12px 10px 18px}
- .title-row{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:14px;padding:0 2px}
- .title{font-size:25px}
- .calendar-card{padding:12px 10px;border-radius:18px}
- .cal-head{gap:10px;margin-bottom:12px}
- .month-label{font-size:20px}
- .nav{gap:8px}
- .nav button{width:34px;height:32px;font-size:17px}
- .today{height:32px;min-width:66px;padding:0 13px;font-size:10px}
- .weekdays{font-size:10px;letter-spacing:.06em;margin-bottom:6px}
- .days{grid-auto-rows:clamp(44px,calc((100svh - 230px)/6),78px);gap:4px}
- .day{padding:4px;border-radius:12px}
- .day-num,.day.today .day-num,.day.today.has-events .day-num,.day.today.selected .day-num,.day.has-events .day-num,.day.selected .day-num{width:28px;height:28px;font-size:12px}
- .day-card{padding:16px;border-radius:18px}
- .selected-date{font-size:22px}
-}
-@media(max-width:380px){
- .app{padding:10px 8px 16px}
- .cal-head{flex-direction:column;align-items:flex-start;gap:10px}
- .nav{width:100%;justify-content:space-between}
- .today{flex:1}
- .days{grid-auto-rows:clamp(40px,calc((100svh - 250px)/6),64px);gap:3px}
- .day{padding:2px;border-radius:10px}
- .day-num,.day.today .day-num,.day.today.has-events .day-num,.day.today.selected .day-num,.day.has-events .day-num,.day.selected .day-num{width:25px;height:25px;font-size:11px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pragya · GAVC TVM Hub | Dravyaguna Plant Search</title>
+  <style>
+    :root {
+      --bg-page: #fcfaf5;
+      --bg-glow-gold: rgba(212, 175, 55, 0.14);
+      --bg-glow-warm: rgba(184, 134, 11, 0.08);
+      --surface: #ffffff;
+      --surface-soft: #fdfbf6;
+      --surface-pill: #faf6ec;
+      --ink: #231f1a;
+      --ink-body: #3f382e;
+      --muted: #766b5a;
+      --gold: #b88a28;
+      --gold-bright: #cfa038;
+      --gold-dark: #8c6514;
+      --gold-tint: #f8f1df;
+      --line: #eadec3;
+      --line-strong: #dcc899;
+      --shadow-card: 0 12px 32px rgba(140, 101, 20, 0.07);
+      --shadow-float: 0 16px 36px rgba(140, 101, 20, 0.12);
+      --focus-ring: rgba(207, 160, 56, 0.28);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Devanagari", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    .app {
+      min-height: 100dvh;
+      width: 100%;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(36px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse 70% 45% at 15% 0%, var(--bg-glow-gold), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 90% 100%, var(--bg-glow-warm), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      box-shadow: 0 0 0 3px var(--gold-tint);
+      flex: none;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold-dark);
+      background: var(--gold-tint);
+      border: 1px solid var(--line);
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font: 500 clamp(28px, 4.8vw, 44px) / 1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(13px, 1.8vw, 15px);
+      line-height: 1.5;
+    }
+
+    .search-card,
+    .plant-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-card {
+      position: relative;
+      z-index: 10;
+      padding: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-soft) 100%);
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 50px;
+      padding: 0 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface-pill);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      -webkit-appearance: none;
+    }
+
+    .search-input::placeholder {
+      color: #968976;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .search-button {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 104px;
+      height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--gold-dark);
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      font: 700 13px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(140, 101, 20, 0.2);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .search-button:hover {
+      filter: brightness(0.96);
+    }
+
+    .search-button:active {
+      transform: scale(0.99);
+    }
+
+    .search-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: none;
+      max-height: min(400px, 56dvh);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+    }
+
+    .suggestions.open {
+      display: block;
+    }
+
+    .suggestion {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .suggestion:hover,
+    .suggestion.active {
+      background: var(--gold-tint);
+    }
+
+    .suggestion-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .suggestion-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .suggestion-empty {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status {
+      min-height: 22px;
+      margin: 16px 4px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .plant-card {
+      padding: 22px 24px;
+    }
+
+    .plant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plant-head > div:first-child {
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font: 500 clamp(20px, 2.8vw, 25px) / 1.25 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .latin {
+      margin: 4px 0 0;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-style: italic;
+      overflow-wrap: anywhere;
+    }
+
+    .plant-id {
+      flex: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--gold-dark);
+      background: var(--gold-tint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      margin: 16px 0 0;
+    }
+
+    .detail {
+      min-width: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f4ede0;
+    }
+
+    dt {
+      color: var(--gold-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 5px 0 0;
+      color: var(--ink-body);
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .empty {
+      padding: 22px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      color: var(--muted);
+      background: var(--surface);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Tablet & wide screen refinements */
+    @media (min-width: 768px) {
+      .app {
+        padding: 32px 28px 48px;
+      }
+      .search-card {
+        padding: 16px 18px;
+      }
+      .search-input {
+        height: 52px;
+        font-size: 15px;
+      }
+      .search-button {
+        height: 52px;
+      }
+    }
+
+    /* Mobile layout: keep input wide and button compact on one row */
+    @media (max-width: 640px) {
+      .app {
+        padding:
+          max(16px, env(safe-area-inset-top))
+          max(14px, env(safe-area-inset-right))
+          max(28px, env(safe-area-inset-bottom))
+          max(14px, env(safe-area-inset-left));
+      }
+      .masthead {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+      }
+      .brand {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+      }
+      .search-card {
+        padding: 10px;
+        border-radius: 18px;
+      }
+      .search-row {
+        flex-direction: row;
+        gap: 8px;
+      }
+      .search-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 16px;
+      }
+      .search-button {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 76px;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 12px;
+      }
+      .suggestions {
+        max-height: 48dvh;
+        border-radius: 16px;
+      }
+      .plant-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="app"><div class="shell">
-<section class="title-row"><div><div class="eyebrow">GAVC Academic Hub • Make room for what matters</div><h1 class="title">GAVC TVM Academic Club</h1></div></section>
-<div class="layout" id="layout"><section class="calendar-card" aria-label="Month calendar"><div class="cal-head"><div class="month-label" id="monthLabel"></div><div class="nav"><button id="prevBtn" aria-label="Previous month">‹</button><button class="today" id="todayBtn">Today</button><button id="nextBtn" aria-label="Next month">›</button></div></div><div class="weekdays" id="weekdays"></div><div class="days" id="days" role="grid"></div></section>
-</div><div class="day-modal" id="dayModal" aria-hidden="true"><div class="modal-scrim" id="modalScrim"></div><aside class="day-card" role="dialog" aria-modal="true" aria-labelledby="selectedDate"><div class="day-top"><div><div class="eyebrow">GAVC Academic Hub • Events on</div><div class="selected-date" id="selectedDate"></div><div class="selected-weekday" id="selectedWeekday"></div></div><div style="display:flex;align-items:center;gap:8px"><div class="count" id="eventCount">0 events</div><button class="modal-close" id="closeModal" aria-label="Close event list">×</button></div></div><div class="event-list-view" id="eventListView"><div class="event-list" id="eventList"></div></div><section class="event-detail" id="eventDetailView" hidden><button class="detail-back" id="detailBack">← Back to events</button><div class="eyebrow" id="detailType">GAVC Academic Hub event</div><h2 class="detail-title" id="detailTitle"></h2><p class="detail-meta" id="detailWhen"></p><p class="detail-copy" id="detailDescription"></p><p class="detail-location" id="detailLocation"></p><a class="detail-add" id="googleAddLink" target="_blank" rel="noopener">＋ Add to Google Calendar</a></section></aside></div>
-<p class="footer-note">GAVC Academic Hub • Tap a date to open its events. Tap an event for details and its Google Calendar option.</p>
-</div></main><div class="status" id="status" role="status"></div>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id);const today=new Date();let viewYear=today.getFullYear(),viewMonth=today.getMonth(),selectedKey=keyOf(today),events=[],timezone='Asia/Kolkata';
-const weekdayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-function keyOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function parseKey(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)}
-function monthTitle(y,m){return new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(new Date(y,m,1))}
-function showStatus(msg){const el=$('status');el.textContent=msg;el.classList.add('show');clearTimeout(showStatus.t);showStatus.t=setTimeout(()=>el.classList.remove('show'),4200)}
-function loadMonth(onLoaded){ $('monthLabel').textContent=monthTitle(viewYear,viewMonth);$('layout').classList.remove('loading');if(!selectedKey.startsWith(viewYear+'-'+String(viewMonth+1).padStart(2,'0')))selectedKey=keyOf(new Date(viewYear,viewMonth,1));draw();if(typeof google==='undefined'||!google.script||!google.script.run){showStatus('Preview mode: live events appear after deployment as an Apps Script web app.');if(onLoaded)onLoaded();return}$('layout').classList.add('loading');google.script.run.withSuccessHandler(data=>{events=data.events||[];timezone=data.timezone||timezone;$('layout').classList.remove('loading');draw();if(onLoaded)onLoaded();}).withFailureHandler(err=>{$('layout').classList.remove('loading');draw();showStatus(err&&err.message?err.message:'Could not load calendar. Check Apps Script setup.')}).getCalendarMonth(viewYear,viewMonth)}
-function draw(){drawWeekdays();drawDays();drawSelectedDay()}
-function drawWeekdays(){$('weekdays').innerHTML=weekdayNames.map(w=>'<div>'+w+'</div>').join('')}
-function drawDays(){const root=$('days');root.innerHTML='';const first=new Date(viewYear,viewMonth,1),offset=(first.getDay()+6)%7,daysInMonth=new Date(viewYear,viewMonth+1,0).getDate(),prevDays=new Date(viewYear,viewMonth,0).getDate(),total=Math.ceil((offset+daysInMonth)/7)*7;for(let i=0;i<total;i++){let date,inside=true;if(i<offset){date=new Date(viewYear,viewMonth-1,prevDays-offset+i+1);inside=false}else if(i>=offset+daysInMonth){date=new Date(viewYear,viewMonth+1,i-offset-daysInMonth+1);inside=false}else date=new Date(viewYear,viewMonth,i-offset+1);const key=keyOf(date),dayEvents=events.filter(e=>eventOccurs(e,key)),btn=document.createElement('button');btn.type='button';btn.className='day'+(inside?'':' outside')+(key===selectedKey?' selected':'')+(key===keyOf(today)?' today':'')+(dayEvents.length?' has-events':'');btn.setAttribute('role','gridcell');btn.setAttribute('aria-label',new Intl.DateTimeFormat(undefined,{dateStyle:'full'}).format(date)+(dayEvents.length?', '+dayEvents.length+' events':''));const num=document.createElement('span');num.className='day-num';num.textContent=date.getDate();btn.appendChild(num);btn.addEventListener('click',()=>{selectedKey=key;if(!inside){viewYear=date.getFullYear();viewMonth=date.getMonth();loadMonth(openDayModal);return}drawDays();drawSelectedDay();openDayModal()});root.appendChild(btn)}}
-function eventOccurs(e,key){return key>=e.startDate&&key<=e.lastDate}
-function drawSelectedDay(){const d=parseKey(selectedKey);$('selectedDate').textContent=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric'}).format(d);$('selectedWeekday').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',year:'numeric'}).format(d);const dayEvents=events.filter(e=>eventOccurs(e,selectedKey)).sort((a,b)=>a.startDate.localeCompare(b.startDate)||a.startStamp.localeCompare(b.startStamp));const visible=dayEvents;$('eventCount').textContent=dayEvents.length+' '+(dayEvents.length===1?'event':'events');const list=$('eventList');list.innerHTML='';if(!visible.length){const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<div><span class="empty-icon">✦</span>'+'Nothing scheduled for this day yet.'+'</div>';list.appendChild(empty);return}visible.forEach(e=>{const card=document.createElement('button');card.type='button';card.className='event';card.setAttribute('aria-label','View details for '+e.title);card.addEventListener('click',()=>showEventDetail(e));const head=document.createElement('div');head.className='event-head';const dot=document.createElement('i');dot.className='event-dot';const content=document.createElement('div');const title=document.createElement('h3');title.className='event-title';title.textContent=e.title;content.appendChild(title);const when=document.createElement('p');when.className='event-time';when.textContent=e.allDay?'All day':e.startTime+(e.endTime?' – '+e.endTime:'');content.appendChild(when);head.append(dot,content);card.appendChild(head);if(e.description){const desc=document.createElement('p');desc.className='event-desc';desc.textContent=e.description;card.appendChild(desc)}if(e.location){const loc=document.createElement('p');loc.className='event-location';loc.textContent='⌖ '+e.location;card.appendChild(loc)}const add=document.createElement('span');add.className='add-event';add.textContent='View details  →';card.appendChild(add);list.appendChild(card)})}
-function openDayModal(){showEventList();$('dayModal').classList.add('open');$('dayModal').setAttribute('aria-hidden','false');document.body.classList.add('modal-open');$('closeModal').focus()}function closeDayModal(){$('dayModal').classList.remove('open');$('dayModal').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}function showEventList(){$('eventListView').hidden=false;$('eventDetailView').hidden=true}function showEventDetail(e){$('eventListView').hidden=true;$('eventDetailView').hidden=false;$('detailType').textContent='GAVC Academic Hub event';$('detailTitle').textContent=e.title;$('detailWhen').textContent=(e.allDay?'All day':e.startTime+(e.endTime?' – '+e.endTime:''))+' · '+new Intl.DateTimeFormat(undefined,{dateStyle:'full'}).format(parseKey(selectedKey));$('detailDescription').textContent=e.description||'No additional details for this event.';$('detailLocation').textContent=e.location?'⌖ '+e.location:'';$('googleAddLink').href=googleCalendarUrl(e)}
-function googleCalendarUrl(e){const dates=e.allDay?e.startDate.replaceAll('-','')+'/'+e.endDate.replaceAll('-',''):e.startStamp+'/'+e.endStamp;const p=new URLSearchParams({action:'TEMPLATE',text:e.title,dates:dates,details:e.description||'',location:e.location||'',ctz:timezone});return'https://calendar.google.com/calendar/render?'+p.toString()}
-function moveMonth(delta){const d=new Date(viewYear,viewMonth+delta,1);viewYear=d.getFullYear();viewMonth=d.getMonth();selectedKey=keyOf(d);loadMonth()}
-$('closeModal').onclick=closeDayModal;$('modalScrim').onclick=closeDayModal;$('detailBack').onclick=showEventList;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dayModal').classList.contains('open'))closeDayModal()});$('prevBtn').onclick=()=>moveMonth(-1);$('nextBtn').onclick=()=>moveMonth(1);$('todayBtn').onclick=()=>{viewYear=today.getFullYear();viewMonth=today.getMonth();selectedKey=keyOf(today);loadMonth()};
-loadMonth();
-})();
-</script>
+  <div class="app">
+    <main class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Pragya · GAVC TVM Hub</span>
+        </div>
+        <div class="brand-sub">Academic Reference</div>
+      </header>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <span class="eyebrow">Pragya · Dravyaguna Reference</span>
+        <h1 id="pageTitle">Dravyaguna Plant Search</h1>
+        <p class="lead">Search plants by name, Sanskrit/Hindi/Latin/English terms, Rasa, Guna, Virya, Vipaka, Karma, and Prayoga.</p>
+      </section>
+
+      <section class="search-card" aria-label="Search plants">
+        <form id="searchForm" autocomplete="off">
+          <div class="search-row">
+            <input id="query" class="search-input" type="search" enterkeyhint="search" role="combobox" aria-label="Search plant records" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Search plant name, Rasa, Guna, Karma, Prayoga…" required>
+            <button id="searchButton" class="search-button" type="submit">Search</button>
+          </div>
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="Plant suggestions"></div>
+        </form>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">Loading plant records…</p>
+      <section id="results" class="results" aria-label="Search results"></section>
+
+      <footer class="footer">
+        <span>Pragya Academic Group · GAVC Thiruvananthapuram</span>
+        <span>Dravyaguna Study Archive</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+   
+
+function getDrugPlants() {
+  return [
+    {
+      id: 1,
+      hindiName: "अहिफेन (अहिकेल)",
+      karma: "मदकारी",
+      family: "Papaveraceae",
+      latin: "Papaver somniferum",
+      synonyms: "आफूफ, ओपियम",
+      english: "Opium",
+      constituents: "Morphine, Codeine",
+      morphology: "क्षुप (Herb)",
+      guna: "लघु, रूक्ष, सूक्ष्म, व्यवायी, विकाशी",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण / निर्यास",
+      indications: "कासहर, धातुशोषक, स्तंभन, पुरुषत्वनाशक",
+      formulations: "कर्पूररस, अहिफेनासव",
+      dose: "30-125 mg",
+      partUsed: "निर्यास (Latex)"
+    },
+    {
+      id: 2,
+      hindiName: "अग्निमन्थ",
+      karma: "शोथहर",
+      family: "Verbenaceae",
+      latin: "Premna mucronata / integrifolia",
+      synonyms: "जय, श्रीपर्ण, गणिकारिका",
+      english: "Agnimantha",
+      constituents: "Premnine, alkaloids",
+      morphology: "वृक्ष 25 फीट",
+      guna: "रूक्ष, लघु",
+      rasa: "तिक्त, कटु, कषाय, मधुर",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "मंदाग्नि, शोथ, पाण्डु, रसायन, आमवात, प्रमेह",
+      formulations: "दशमूलारिष्ट",
+      dose: "1-3 gm",
+      partUsed: "मूल, त्वक"
+    },
+    {
+      id: 3,
+      hindiName: "अगरु",
+      karma: "शीतप्रशमन",
+      family: "Thymelaeaceae",
+      latin: "Aquilaria agallocha",
+      synonyms: "लोह, कृमिज, कृमिजग्ध, अगर",
+      english: "Aloe / Eagle wood",
+      constituents: "Sesquiterpene",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "त्वच्य, कर्णनेत्ररोगहर, कफहर, आमवात, वाजीकर",
+      formulations: "अगुर्वादि तैल",
+      dose: "1-3 gm",
+      partUsed: "काण्डसार, तैल"
+    },
+    {
+      id: 4,
+      hindiName: "आमलकी",
+      karma: "रसायन",
+      family: "Euphorbiaceae",
+      latin: "Emblica officinalis",
+      synonyms: "धात्री, अमृता",
+      english: "Emblic myrobalan",
+      constituents: "Vit C high, gallic acid, Ca",
+      morphology: "वृक्ष",
+      guna: "गुरु, रूक्ष, शीत",
+      rasa: "अम्लप्रधान (पंचरस लवणवर्जित)",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "रक्तपित्त, प्रमेह, वृष्य, रसायन, त्रिदोषहर, विबन्धहर",
+      formulations: "च्यवनप्राश, ब्रह्मरसायन, धात्रीलौह",
+      dose: "3-6 gm",
+      partUsed: "फल"
+    },
+    {
+      id: 5,
+      hindiName: "अपामार्ग",
+      karma: "यकृत्य",
+      family: "Amaranthaceae",
+      latin: "Achyranthes aspera",
+      synonyms: "शिखरी, अधःशल्य, मयूरक, खरमंजरी, प्रत्यक्पुष्पा, आघाट, लटजीरा",
+      english: "Prickly chaff",
+      constituents: "Potassium, Achyranthine",
+      morphology: "क्षुप 2 फीट",
+      guna: "रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "सारक, वामन, कफ भेद, वायु, हृद्रोग, अर्श, कण्डू, उदर, अपची",
+      formulations: "अपामार्गक्षार, तैल",
+      dose: "1-2 gm (क्षार)",
+      partUsed: "मूल, पत्र, तण्डुल, पंचांग"
+    },
+    {
+      id: 6,
+      hindiName: "आरग्वध",
+      karma: "कुष्ठघ्न",
+      family: "Leguminosae",
+      latin: "Cassia fistula",
+      synonyms: "राजवृक्ष, शम्पाक, कृतमाल, चतुरंगुल, दीर्घफल, स्वर्णभूषण",
+      english: "Purging nut / Golden shower",
+      constituents: "Sugar, pectine, gluten, anthraquinones",
+      morphology: "वृक्ष",
+      guna: "गुरु, मृदु",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "ज्वर, हृद्रोग, रक्तपित्त, उदावर्त, कुष्ठ",
+      formulations: "आरग्वधादि-तैल-लेह-अरिष्ट",
+      dose: "5-10 gm",
+      partUsed: "फल मज्जा"
+    },
+    {
+      id: 7,
+      hindiName: "आर्द्रक / शुण्ठी",
+      karma: "दीपन / पाचन",
+      family: "Zingiberaceae",
+      latin: "Zingiber officinale",
+      synonyms: "नागर, महौषध, विश्वभेषज, शृंगबेर, आर्द्रक",
+      english: "Dry Ginger / Ginger",
+      constituents: "Zingiberene, Gingerol",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध, रूक्ष, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "मधुर (शुण्ठी) / कटु (आर्द्रक)",
+      virya: "उष्ण",
+      indications: "मंदाग्नि, जिह्वाकण्ठविशोधन, कुष्ठ, पाण्डु, शीतपित्त, श्वास, कास",
+      formulations: "सौभाग्यशुण्ठी पाक",
+      dose: "1-2 gm",
+      partUsed: "कन्द (प्रकन्द)"
+    },
+    {
+      id: 8,
+      hindiName: "अर्जुन",
+      karma: "हृद्य",
+      family: "Combretaceae",
+      latin: "Terminalia arjuna",
+      synonyms: "वीरवृक्ष, नदीसर्ज, इन्द्रद्रु",
+      english: "Arjuna",
+      constituents: "Arjunetin, Tannin",
+      morphology: "वृक्ष 60 फीट",
+      guna: "रूक्ष, लघु",
+      rasa: "कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "क्षत, क्षय, मेद, प्रमेह, व्रण, प्रमेह पिडिका, कफपित्तहर",
+      formulations: "अर्जुनारिष्ट, घृत",
+      dose: "3-6 gm",
+      partUsed: "त्वक"
+    },
+    {
+      id: 9,
+      hindiName: "अर्क",
+      karma: "तीक्ष्णविरेचन",
+      family: "Asclepiadaceae",
+      latin: "Calotropis procera / gigantea",
+      synonyms: "तूलफल, क्षीरपर्ण, आस्फोट, मदार",
+      english: "Madar",
+      constituents: "Trypsin, Uscarine, Calotropin",
+      morphology: "क्षुप / गुल्म",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "संग्राही, गुल्म, शोथ, आमवात, उदररोग, कास, यकृत अर्बुद",
+      formulations: "अर्कलवण, अर्कतैल, अर्केश्वर",
+      dose: "0.5-1 gm",
+      partUsed: "क्षीर, मूल, काण्ड, पत्र, पुष्प"
+    },
+    {
+      id: 10,
+      hindiName: "अश्वगन्धा",
+      karma: "रसायन",
+      family: "Solanaceae",
+      latin: "Withania somnifera",
+      synonyms: "वराहकर्णी, हयगन्धा",
+      english: "Winter cherry / Ashwagandha",
+      constituents: "Cuscohygrine, Withanolides",
+      morphology: "क्षुप 5 फीट",
+      guna: "लघु, स्निग्ध",
+      rasa: "तिक्त, कटु, मधुर",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "बल्य, शुक्रल, रसायन",
+      formulations: "अश्वगन्धारिष्ट, चूर्ण, घृत",
+      dose: "3-6 gm",
+      partUsed: "मूल"
+    },
+    {
+      id: 11,
+      hindiName: "अश्वगोल",
+      karma: "मृदुविरेचन",
+      family: "Plantaginaceae",
+      latin: "Plantago ovata",
+      synonyms: "ईषद्गोल, अश्वकर्णबीज, शीतबीज",
+      english: "Spogel seeds / Psyllium",
+      constituents: "Mucilage",
+      morphology: "क्षुप",
+      guna: "गुरु, स्निग्ध, पिच्छिल",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "अतिसार, प्रवाहिका, शुष्ककास, तृषा, विबन्ध, अम्लपित्त",
+      formulations: "इसबगोल भूसी / चूर्ण",
+      dose: "5-10 gm",
+      partUsed: "बीज, त्वक"
+    },
+    {
+      id: 12,
+      hindiName: "अशोक",
+      karma: "आर्तवसंग्रहणीय",
+      family: "Caesalpinioideae",
+      latin: "Saraca asoca",
+      synonyms: "हेमपुष्प, ताम्रपल्लव",
+      english: "Ashoka",
+      constituents: "Haematoxylin, Tannin",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "ग्राही, कष्टार्तव, रक्तप्रदर, रक्तातिसार, गर्भाशयशिथिलताहर",
+      formulations: "अशोकारिष्ट",
+      dose: "3-6 gm",
+      partUsed: "त्वक, बीज, पुष्प"
+    },
+    {
+      id: 13,
+      hindiName: "अतिविषा",
+      karma: "दीपन / पाचन",
+      family: "Ranunculaceae",
+      latin: "Aconitum heterophyllum",
+      synonyms: "अरुणा, शुक्लकन्दा, शिशुभैषज्या",
+      english: "Indian Atees",
+      constituents: "Atisine, Hetisine",
+      morphology: "क्षुप 3 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "पाचक, अग्निदीपक, ग्राही, ज्वरहर, संग्रहणी, विष, कृमि, कास",
+      formulations: "अतिविषादि चूर्ण, बालचतुर्भद्रा",
+      dose: "1-3 gm",
+      partUsed: "मूल, कन्द"
+    },
+    {
+      id: 14,
+      hindiName: "बाकूची",
+      karma: "कुष्ठघ्न",
+      family: "Leguminosae",
+      latin: "Psoralea corylifolia",
+      synonyms: "कृष्णफला, कुष्ठहन्त्री, पूतिफली",
+      english: "Psoralea seed / Babchi",
+      constituents: "Psoralen, Fixed oil",
+      morphology: "क्षुप",
+      guna: "रूक्ष, लघु",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "कृमिघ्न, त्वग्दोषहर, व्रणारोपण, कुष्ठ, सोरायसिस, विबन्धहर",
+      formulations: "बाकूची चूर्ण, तैल",
+      dose: "1-3 gm",
+      partUsed: "बीज, तैल"
+    },
+    {
+      id: 15,
+      hindiName: "अतिबला",
+      karma: "बल्य / वृष्य",
+      family: "Malvaceae",
+      latin: "Abutilon indicum",
+      synonyms: "कंकतिका, कंधी",
+      english: "Country mallow",
+      constituents: "Asparagine, mucilage",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध, पिच्छिल",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "वातहर, रसायन, मूत्रजनन, वाजीकर, प्रदरहर, बल्य",
+      formulations: "अतिबलादि योग",
+      dose: "3-6 gm",
+      partUsed: "मूल, बीज"
+    },
+    {
+      id: 16,
+      hindiName: "बला",
+      karma: "बल्य / रसायन",
+      family: "Malvaceae",
+      latin: "Sida cordifolia",
+      synonyms: "वाट्यालिका, खरयष्टिका, बरियार, खिरैटी, बीजबन्द",
+      english: "Country mallow / Sida",
+      constituents: "Ephedrine, Steroid, mucin, KNO3",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध, पिच्छिल",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "रसायन, मूत्रजनन, वाजीकर, प्रदरहर, क्षय, श्वासहर",
+      formulations: "बलाद्य घृत, अरिष्ट, चन्दनबलालाक्षादि तैल",
+      dose: "3-6 gm",
+      partUsed: "मूल, बीज"
+    },
+    {
+      id: 17,
+      hindiName: "भारंगी",
+      karma: "श्वासहर",
+      family: "Verbenaceae",
+      latin: "Clerodendrum serratum",
+      synonyms: "ब्राह्मणयष्टिका, खरशाक, पद्मा",
+      english: "Bharangi",
+      constituents: "Saponin, antihistamine",
+      morphology: "क्षुप 8 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "रक्तदोष, शोथ, कास, पीनस, ज्वर, अग्निमांद्यहर",
+      formulations: "भारंग्यादि क्वाथ",
+      dose: "3-6 gm",
+      partUsed: "मूल"
+    },
+    {
+      id: 18,
+      hindiName: "भल्लातक",
+      karma: "कुष्ठघ्न",
+      family: "Anacardiaceae",
+      latin: "Semecarpus anacardium",
+      synonyms: "अरुष्कर, अग्निमुख, शोथकृत",
+      english: "Marking nut",
+      constituents: "Semecarpol, Bhilawanol",
+      morphology: "वृक्ष",
+      guna: "लघु, स्निग्ध, तीक्ष्ण",
+      rasa: "कटु, तिक्त, कषाय",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "शुक्रल, उदररोग, कुष्ठ, ग्रहणी, अग्निमांद्य, कृमि, व्रण, अर्श, वातकफहर, विबन्ध",
+      formulations: "अमृतभल्लातक, तिलारुष्कर योग",
+      dose: "3-6 gm (शोधित)",
+      partUsed: "फल, बीज"
+    },
+    {
+      id: 19,
+      hindiName: "विभीतक",
+      karma: "छेदन",
+      family: "Combretaceae",
+      latin: "Terminalia bellirica",
+      synonyms: "कर्षफल, अक्ष, कलिद्रुम, बहेड़ा",
+      english: "Belleric Myrobalan",
+      constituents: "Tannin, gallic acid",
+      morphology: "वृक्ष 60 फीट",
+      guna: "रूक्ष, लघु",
+      rasa: "कषाय",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "भेदन, कास, नेत्ररोग, केश्य, कृमि, स्वरभेद, मदकारी",
+      formulations: "तालिसादि चूर्ण, लवंगादि वटी",
+      dose: "3-6 gm",
+      partUsed: "फल मज्जा"
+    },
+    {
+      id: 20,
+      hindiName: "बीजक",
+      karma: "मूत्रसंग्रहणीय",
+      family: "Papilionatae",
+      latin: "Pterocarpus marsupium",
+      synonyms: "अशन, पीतशाल, विजयसार",
+      english: "Kino tree / Vijaysar",
+      constituents: "Kinotannic acid, pterostilbene",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "कुष्ठ, विसर्प, प्रमेह, रक्तपित्त, त्वक् विकारहर, रसायन, अतिसार",
+      formulations: "विजयसार चूर्ण / काष्ठ",
+      dose: "50-100 ml (क्वाथ)",
+      partUsed: "काण्डसार, निर्यास"
+    },
+    {
+      id: 21,
+      hindiName: "बिल्व",
+      karma: "ग्राही",
+      family: "Rutaceae",
+      latin: "Aegle marmelos",
+      synonyms: "श्रीफल, शोण्डिल्य, शैलूष, मालूर, गन्धगर्भ, सदाफल, महाकपित्थ, बेल",
+      english: "Bael",
+      constituents: "Mucilage, Pectine, Sugar, Marmelosin",
+      morphology: "वृक्ष 25 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अग्निवर्धक, पित्तकारक, कफनाशक, ग्राही, बलकारक",
+      formulations: "बिल्वपंचक, बिल्वादि चूर्ण, बिल्वतैल",
+      dose: "3-6 gm",
+      partUsed: "मूल, त्वक, फल, पत्र"
+    },
+    {
+      id: 22,
+      hindiName: "ब्राह्मी",
+      karma: "मेध्य / रसायन",
+      family: "Scrophulariaceae",
+      latin: "Bacopa monnieri",
+      synonyms: "ऐन्द्री, जलनीम, सरस्वती",
+      english: "Indian pennywort / Brahmi",
+      constituents: "Brahmin, Bacosides",
+      morphology: "प्रसरी क्षुप",
+      guna: "लघु, स्निग्ध",
+      rasa: "तिक्त",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "आयुष्या, रसायनी, स्वर्या, स्मृतिप्रदा, कुष्ठ, पाण्डु, कास, विष, ज्वरहर",
+      formulations: "ब्राह्मी घृत, सारस्वत चूर्ण",
+      dose: "10-20 ml (स्वरस)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 23,
+      hindiName: "भृंगराज",
+      karma: "केश्य",
+      family: "Compositae",
+      latin: "Eclipta alba",
+      synonyms: "मार्कव, केशराज, केशरंजन",
+      english: "False daisy / Bhringraj",
+      constituents: "Ecliptine, wedelolactone",
+      morphology: "क्षुप",
+      guna: "रूक्ष, लघु",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "केश्य, रसायन, त्वच्य, कृमि, कास, शोथ, पाण्डु, दन्तरोग, बल्य, कुष्ठ, शिरोरोगहर",
+      formulations: "भृंगराज तैल, षडबिन्दु तैल",
+      dose: "5-10 ml (स्वरस)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 24,
+      hindiName: "बृहती",
+      karma: "कासहर",
+      family: "Solanaceae",
+      latin: "Solanum indicum",
+      synonyms: "क्षुद्रभण्टाकी, सिंही",
+      english: "Indian nightshade",
+      constituents: "Solanine, Solanidine",
+      morphology: "क्षुप",
+      guna: "रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "कास, मन्दाग्निहर, संग्राही, कण्ठ्य, अरुचिहर",
+      formulations: "दशमूलारिष्ट",
+      dose: "40-80 ml (क्वाथ)",
+      partUsed: "मूल, फल"
+    },
+    {
+      id: 25,
+      hindiName: "श्वेत चन्दन",
+      karma: "दाहप्रशमन",
+      family: "Santalaceae",
+      latin: "Santalum album",
+      synonyms: "श्रीखण्ड, गान्धसार, मलयज",
+      english: "Sandalwood",
+      constituents: "Santalol",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "आह्लादकर, शोष, विष, पित्त, रक्त, दाहहर",
+      formulations: "चान्दनादि चूर्ण, चन्दनासव",
+      dose: "3-6 gm",
+      partUsed: "काण्डसार, निर्यास"
+    },
+    {
+      id: 26,
+      hindiName: "रक्तचन्दन",
+      karma: "दाहप्रशमन",
+      family: "Papilionatae",
+      latin: "Pterocarpus santalinus",
+      synonyms: "लालचन्दन, रक्तांग",
+      english: "Red sanders",
+      constituents: "Pterocarpin, santalin",
+      morphology: "वृक्ष",
+      guna: "गुरु, रूक्ष",
+      rasa: "तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "तृष्णा, नेत्ररोग, तृष्य, व्रण, वमन, विष, रक्तपित्त, ज्वरहर",
+      formulations: "रक्तचन्दनादि लेप",
+      dose: "3-6 gm",
+      partUsed: "काण्डसार"
+    },
+    {
+      id: 27,
+      hindiName: "चित्रक",
+      karma: "दीपन",
+      family: "Plumbaginaceae",
+      latin: "Plumbago zeylanica",
+      synonyms: "अग्नि, अनल",
+      english: "Leadwort / Chitrak",
+      constituents: "Plumbagin",
+      morphology: "क्षुप 4 फीट",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "ग्राही, ग्रहणी, मन्दाग्नि, कुष्ठ, शोथ, अर्श, कृमि, कास, कफहर, आमवात",
+      formulations: "चित्रकादि वटी, चित्रकहरीतकी",
+      dose: "1-2 gm",
+      partUsed: "मूलत्वक"
+    },
+    {
+      id: 28,
+      hindiName: "दाडिम",
+      karma: "रोचन / हृद्य",
+      family: "Punicaceae",
+      latin: "Punica granatum",
+      synonyms: "लोहितपुष्पक, अनार",
+      english: "Pomegranate",
+      constituents: "Pelletierine, punicalagin",
+      morphology: "क्षुप / वृक्ष",
+      guna: "लघु, स्निग्ध",
+      rasa: "मधुर, कषाय, अम्ल",
+      vipaka: "मधुर",
+      virya: "अनुष्णशीत",
+      indications: "सन्तर्पक, शुक्रजनक, ग्राही, मेधाग्निबलवर्धक, कण्ठ, मुखरोगहर, कृमिनाशक",
+      formulations: "दाडिमाष्टक चूर्ण, दाडिमादि घृत",
+      dose: "20-50 ml (रस)",
+      partUsed: "फल, फलत्वक, मूलत्वक"
+    },
+    {
+      id: 29,
+      hindiName: "दन्ती",
+      karma: "तीक्ष्णविरेचन",
+      family: "Euphorbiaceae",
+      latin: "Baliospermum montanum",
+      synonyms: "उदुम्बरपर्णी, एरण्डफला, शीघ्रा, निकुम्भ, प्रत्यक्श्रेणी",
+      english: "Danti",
+      constituents: "Baliospermin, resin",
+      morphology: "क्षुप",
+      guna: "गुरु, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "रेचन, उदर, जलोदर, कामला, यकृतविकार, गुल्म, ज्वर, विबन्ध",
+      formulations: "दन्त्यारिष्ट, दन्त्यादिचूर्ण, दन्तीहरीतकी",
+      dose: "1-3 gm",
+      partUsed: "मूल, बीज, पत्र"
+    },
+    {
+      id: 30,
+      hindiName: "दारुहरिद्रा",
+      karma: "यकृत्य / लेखन",
+      family: "Berberidaceae",
+      latin: "Berberis aristata",
+      synonyms: "कंटकटेरी, पचम्पचा, दारुहल्दी",
+      english: "Indian berberry",
+      constituents: "Berberine",
+      morphology: "गुल्म",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "नेत्र-कर्णरोगहर, दीपन, पाचन, ग्राही, गण्डमाला, प्रदर, यकृतप्लीहारोग, कामला, सर्पदंश",
+      formulations: "दार्व्यादि क्वाथ, लेह, तैल",
+      dose: "1-3 gm",
+      partUsed: "मूल, काण्ड, फल"
+    },
+    {
+      id: 31,
+      hindiName: "धान्यक",
+      karma: "तृष्णानिग्रहण",
+      family: "Umbelliferae",
+      latin: "Coriandrum sativum",
+      synonyms: "कुस्तुम्बुरु, वितुन्नक, धनिया",
+      english: "Coriander",
+      constituents: "Coriandrol (linalool)",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध",
+      rasa: "कषाय, तिक्त, मधुर, कटु",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "ज्वरघ्न, तृष्णा, दाह, वमन, कास, कृमि, त्रिदोषहर, मूत्रल, पित्तनाशक",
+      formulations: "धान्यपंचक क्वाथ",
+      dose: "1-3 gm",
+      partUsed: "फल, पंचांग"
+    },
+    {
+      id: 32,
+      hindiName: "धातकी",
+      karma: "तृष्णानिग्रहण / स्तम्भन",
+      family: "Lythraceae",
+      latin: "Woodfordia fruticosa",
+      synonyms: "धातुपुष्पी, वह्निज्वाला, धाय",
+      english: "Flame bush",
+      constituents: "Lawsone, tannins",
+      morphology: "गुल्म 10 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "तृष्णा, कृमि, पित्तनाशक, अतिसार, प्रदर, प्रवाहिका, आसवारिष्ट में किण्वोत्पत्ति",
+      formulations: "धातक्यादि चूर्ण, तैल",
+      dose: "1-3 gm",
+      partUsed: "पुष्प"
+    },
+    {
+      id: 33,
+      hindiName: "द्राक्षा",
+      karma: "स्नेहोपग / वृष्य",
+      family: "Vitaceae",
+      latin: "Vitis vinifera",
+      synonyms: "मृद्वीका, गोस्तनी, दाख",
+      english: "Grape / Raisin",
+      constituents: "Glucose, tartaric acid",
+      morphology: "लता / क्षुप",
+      guna: "मृदु, स्निग्ध",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "चक्षुष्या, बृंहण, स्वर्या, श्वास, कास, वातरक्त, कामला, शोष, मदात्यहर, सृष्टमूत्रविट्",
+      formulations: "द्राक्षारिष्ट, द्राक्षादि घृत, क्वाथ, लेह",
+      dose: "10-20 gm",
+      partUsed: "फल"
+    },
+    {
+      id: 34,
+      hindiName: "दूर्वा",
+      karma: "प्रजास्थापन",
+      family: "Graminae",
+      latin: "Cynodon dactylon",
+      synonyms: "दूब, शतपर्वी",
+      english: "Couch grass / Bermuda grass",
+      constituents: "Protein, beta-sitosterol",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध",
+      rasa: "कषाय, मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "कफपित्तहर, तृष्णा, दाह, रक्तपित्त, त्वकरोगहर, अश्मरी",
+      formulations: "दूर्वादि क्वाथ, घृत, तैल",
+      dose: "10-20 ml (स्वरस)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 35,
+      hindiName: "सूक्ष्मैला",
+      karma: "दाहप्रशमन",
+      family: "Zingiberaceae",
+      latin: "Elettaria cardamomum",
+      synonyms: "त्रिपुटा, त्रुटि, द्राविड़ी, सूक्ष्मैला, इलायची",
+      english: "Lesser cardamom",
+      constituents: "Cineole, terpineol, volatile oil",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "कटु, मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "कफ, कास, अर्श, मूत्रकृच्छ्र, मुखगन्धहर",
+      formulations: "एलादि चूर्ण, गुटिका, मोदक, क्वाथ, अरिष्ट",
+      dose: "0.5-1 gm",
+      partUsed: "बीज"
+    },
+    {
+      id: 36,
+      hindiName: "एरण्ड",
+      karma: "वेदनास्थापन",
+      family: "Euphorbiaceae",
+      latin: "Ricinus communis",
+      synonyms: "गन्धर्वहस्त, व्याघ्रपुच्छ, पंचांगुल",
+      english: "Castor",
+      constituents: "Ricinine, Ricinoleic acid",
+      morphology: "वृक्ष / क्षुप",
+      guna: "स्निग्ध, तीक्ष्ण, सूक्ष्म",
+      rasa: "मधुर, कटु, कषाय",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "वातघ्न, कफ, कृमि, मूत्रकृच्छ्र, गुल्म, बस्तिशूलहर, यकृत प्लीहा, उदर, अर्श, विबन्ध, आमवातहर",
+      formulations: "एरण्ड पाक, तैल",
+      dose: "5-20 ml (तैल)",
+      partUsed: "मूल, पत्र, बीज"
+    },
+    {
+      id: 37,
+      hindiName: "गम्भारी",
+      karma: "शोषहर",
+      family: "Verbenaceae",
+      latin: "Gmelina arborea",
+      synonyms: "श्रीपर्णी, मधुपर्णिका, काश्मरी, पीतरोहिणी",
+      english: "Gamhar / Beechwood",
+      constituents: "Gmelinol, lignans",
+      morphology: "वृक्ष 60 फीट",
+      guna: "गुरु, स्निग्ध",
+      rasa: "तिक्त, कषाय, मधुर",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "दीपन, पाचन, मेध्य, भेदनी, भ्रम, शोष, तृष्णा, शूल, अर्श, विष, दाह, ज्वरहर, केश्य, रसायन, रक्तपित्तहर",
+      formulations: "दशमूलारिष्ट",
+      dose: "50-100 ml (क्वाथ)",
+      partUsed: "मूल, त्वक, फल"
+    },
+    {
+      id: 38,
+      hindiName: "गोक्षुर",
+      karma: "मूत्रविरेचनीय",
+      family: "Zygophyllaceae",
+      latin: "Tribulus terrestris",
+      synonyms: "स्वादुकण्टक, विकण्टक, चणद्रुम, वनशृंगाट, इक्षुगन्धिका, गोखरू",
+      english: "Puncture vine / Gokshura",
+      constituents: "Harman, KNO3, saponins",
+      morphology: "प्रसरी क्षुप",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "बस्तिशोधन, वृष्य, अश्मरीहर, श्वास, कास, अर्श, हृद्रोग, स्वप्नदोष, वातहर",
+      formulations: "गोक्षुरादि चूर्ण, अवलेह, गुग्गुल, क्वाथ, दशमूलारिष्ट",
+      dose: "3-6 gm",
+      partUsed: "फल, मूल, पंचांग"
+    },
+    {
+      id: 39,
+      hindiName: "गुडूची",
+      karma: "रसायन",
+      family: "Menispermaceae",
+      latin: "Tinospora cordifolia",
+      synonyms: "मधुपर्णी, अमृता, छिन्नरुहा, वत्सादनी, कुण्डली, चक्रलक्षणिका, गिलोय",
+      english: "Heart-leaved moonseed / Giloy",
+      constituents: "Giloin, Berberine, tinosporin",
+      morphology: "लता",
+      guna: "गुरु, स्निग्ध",
+      rasa: "तिक्त, कषाय",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "भग्नसंधान, वृष्य, स्वार्थ्य, रसायन, आमवात, ग्रन्थिहर, कफक्षय, अपचीहर, पुराण मेदोहर",
+      formulations: "अमृतारिष्ट, गुडूच्यादि चूर्ण, सत्व, लौह, तैल",
+      dose: "3-6 gm (सत्व 1-2 gm)",
+      partUsed: "काण्ड (मूल, पत्र)"
+    },
+    {
+      id: 40,
+      hindiName: "गुग्गुल",
+      karma: "वेदनास्थापन / मेदोहर",
+      family: "Burseraceae",
+      latin: "Commiphora mukul",
+      synonyms: "देवधूप, महिषाक्ष, पलंकषा, पुर",
+      english: "Indian bedellium / Guggul",
+      constituents: "Gum, volatile oil, guggulsterones",
+      morphology: "क्षुप / वृक्ष",
+      guna: "लघु, रूक्ष, तीक्ष्ण, विशद, सूक्ष्म, सर, सुगन्धि",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "त्रिदोषहर, रसायन, मोह, कास, प्रमेह, कुष्ठ, कृमि, हृद्रोग, वातरक्तहर",
+      formulations: "चन्द्रप्रभा वटी, योगराज गुग्गुल",
+      dose: "2-4 gm (शोधित)",
+      partUsed: "निर्यास"
+    },
+    {
+      id: 41,
+      hindiName: "हरिद्रा",
+      karma: "कुष्ठघ्न",
+      family: "Zingiberaceae",
+      latin: "Curcuma longa",
+      synonyms: "रजनी, कृमिघ्ना, निशा, गौरी, योषितप्रिया, हल्दी",
+      english: "Turmeric",
+      constituents: "Curcumin, Vit. A, volatile oil",
+      morphology: "क्षुप",
+      guna: "रूक्ष, लघु",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "त्वग्दोष, मेह, रक्तविकार, शोथ, पाण्डु, व्रण, शीतपित्त, कास, अस्थिभग्न",
+      formulations: "हरिद्राखण्ड",
+      dose: "1-3 gm",
+      partUsed: "कन्द (प्रकन्द)"
+    },
+    {
+      id: 42,
+      hindiName: "हरीतकी",
+      karma: "रसायन",
+      family: "Combretaceae",
+      latin: "Terminalia chebula",
+      synonyms: "अभया, पथ्या, हरड़",
+      english: "Chebulic myrobalan",
+      constituents: "Chebulic acid, tannins",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषायप्रधान (पंचरस लवणवर्जित)",
+      vipaka: "मधुर",
+      virya: "उष्ण (अनुष्ण)",
+      indications: "त्रिदोषहर, मलशोधक, संग्राही, रसायन, पाण्डु, नेत्ररोग, उदर, प्रमेह, अर्श, कास, व्रण",
+      formulations: "अभयारिष्ट, अगस्त्यहरीतकी",
+      dose: "3-6 gm",
+      partUsed: "फल मज्जा"
+    },
+    {
+      id: 43,
+      hindiName: "हिंगु",
+      karma: "दीपन / वातानुलोमन",
+      family: "Umbelliferae",
+      latin: "Ferula narthex / foetida",
+      synonyms: "सहस्रवेधी, जतुक, बाह्लीक, रामठ, हींग",
+      english: "Asafoetida",
+      constituents: "Volatile oil, Asaresinotannol",
+      morphology: "क्षुप 6 फीट",
+      guna: "लघु, स्निग्ध, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "पाचक, रुचिकारक, वातकफहर, शूल, गुल्म, उदर, आनाह, कृमि, आर्तवजनन",
+      formulations: "रजःप्रवर्तनी वटी, हिंगुकर्पूर वटी",
+      dose: "125-500 mg",
+      partUsed: "निर्यास"
+    },
+    {
+      id: 44,
+      hindiName: "जम्बू",
+      karma: "मूत्रसंग्रहणीय",
+      family: "Myrtaceae",
+      latin: "Syzygium cumini",
+      synonyms: "महाफला, फलेन्द्रा, जामुन",
+      english: "Jamun / Black plum",
+      constituents: "Jamboline, Starch, Tannin",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "व्रण, प्रमेह, अतिसार, अत्यार्तव, वमन, रक्तातिसार",
+      formulations: "जम्बूद्य तैल, पंचपल्लव योग",
+      dose: "3-6 gm",
+      partUsed: "फल, फलमज्जा, पत्र, त्वक"
+    },
+    {
+      id: 45,
+      hindiName: "जटामांसी",
+      karma: "संज्ञास्थापन",
+      family: "Valerianaceae",
+      latin: "Nardostachys jatamansi",
+      synonyms: "भूतजटा, तपस्विनी, सुलोमशा",
+      english: "Spikenard / Jatamansi",
+      constituents: "Volatile oil, jatamansone",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध",
+      rasa: "तिक्त, कषाय, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "मेध्य, बल्य, त्रिदोषहर, दाह, कुष्ठनाशक, रक्तप्रवाह सन्तुलित",
+      formulations: "मांस्यादि क्वाथ",
+      dose: "2-4 gm",
+      partUsed: "मूल (राइजोम)"
+    },
+    {
+      id: 46,
+      hindiName: "जातीफल",
+      karma: "ग्राही / वाजीकर",
+      family: "Myristicaceae",
+      latin: "Myristica fragrans",
+      synonyms: "जातिकोष, मालतीफल, जायफल",
+      english: "Nutmeg tree",
+      constituents: "Volatile oil, Myristic acid, myristicin",
+      morphology: "वृक्ष",
+      guna: "लघु, तीक्ष्ण",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "दीपन, ग्राही, वातकफहर, मुखवैरस्यहर, कृमि, कास, श्वास, हृद्रोग, कण्ठ्य",
+      formulations: "जातिफलादि चूर्ण, जातिफलादि वटी",
+      dose: "0.5-1 gm",
+      partUsed: "बीज, बीजकोष (जावित्री)"
+    },
+    {
+      id: 47,
+      hindiName: "कृष्णजीरक",
+      karma: "दीपन",
+      family: "Umbelliferae",
+      latin: "Carum bulbocastanum",
+      synonyms: "काश्मीरजीरक, काला जीरा",
+      english: "Black Caraway",
+      constituents: "Volatile oil",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अर्श, आनाह, कृमिहर, वातानुलोमन, स्तन्यजनन, अपचन",
+      formulations: "कृष्णजीरकादि योग",
+      dose: "1-3 gm",
+      partUsed: "फल (बीज)"
+    },
+    {
+      id: 48,
+      hindiName: "जीरक",
+      karma: "दीपन",
+      family: "Umbelliferae",
+      latin: "Cuminum cyminum",
+      synonyms: "जरण, अजाजी, दीर्घजीरक, जीरा",
+      english: "Cumin seed",
+      constituents: "Cumaldehyde, volatile oil",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "आनाह, वातानुलोमन, स्तन्यजनन, अपचन, अतिसार, अग्निमांद्यहर, ग्राही",
+      formulations: "जीरकाद्य चूर्ण, तैल, अरिष्ट, मोदक",
+      dose: "3-6 gm",
+      partUsed: "फल (बीज)"
+    },
+    {
+      id: 49,
+      hindiName: "ज्योतिष्मती",
+      karma: "मेध्य",
+      family: "Celastraceae",
+      latin: "Celastrus paniculatus",
+      synonyms: "पारावतपदी, काकाण्डी, मालकांगनी",
+      english: "Intellect tree / Malkangani",
+      constituents: "Celastrine, Panniculatine",
+      morphology: "लता / गुल्म",
+      guna: "तीक्ष्ण, सर",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अति उष्ण, वामक, मेधा-जठराग्नि-स्मरणशक्ति वर्धक, वातविकार, आमवात",
+      formulations: "ज्योतिष्मती तैल",
+      dose: "5-15 drop (तैल), 1-2 gm (बीज)",
+      partUsed: "बीज, तैल"
+    },
+    {
+      id: 50,
+      hindiName: "कालमेघ",
+      karma: "यकृत्य",
+      family: "Acanthaceae",
+      latin: "Andrographis paniculata",
+      synonyms: "कालमेघ, यवतिक्ता, भूनिम्ब",
+      english: "Kalmegh / King of bitters",
+      constituents: "Andrographolide",
+      morphology: "क्षुप 2 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "यकृतविकार, ज्वर, आम, पैत्तिकविकार, कृमि, दाह, अम्लपित्त, व्रण",
+      formulations: "कालमेघ तरल, सत्व",
+      dose: "1-3 gm (चूर्ण), 5-10 ml (स्वरस)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 51,
+      hindiName: "कम्पिल्लक",
+      karma: "कृमिघ्न / विरेचन",
+      family: "Euphorbiaceae",
+      latin: "Mallotus philippinensis",
+      synonyms: "कर्कश, रक्तांग, रेचन, कबीला",
+      english: "Kamala tree",
+      constituents: "Rottlerin",
+      morphology: "वृक्ष 30 फीट",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "कफपित्तहर, रक्त, कृमि, गुल्म, उदर, व्रण, रेचक, प्रमेह, विष, अश्मरीहर",
+      formulations: "कृमिघ्नी वटी",
+      dose: "1-3 gm",
+      partUsed: "फलरज (ग्रन्थिरोम)"
+    },
+    {
+      id: 52,
+      hindiName: "काञ्चनार",
+      karma: "गण्डमालानाशन",
+      family: "Leguminosae",
+      latin: "Bauhinia variegata",
+      synonyms: "गण्डारि, चमरिक, युग्मपत्रक, कर्बुदार, कचनार",
+      english: "Mountain ebony / Kachnar",
+      constituents: "Flavonoids, phytosterols",
+      morphology: "वृक्ष",
+      guna: "रूक्ष, लघु",
+      rasa: "कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "लेखन, ग्राही, कफपित्तहर, कृमि, कुष्ठ, गुदभ्रंश, गण्डमाला, व्रण, प्रदर, क्षय, कासहर",
+      formulations: "काञ्चनार गुग्गुल",
+      dose: "3-6 gm",
+      partUsed: "त्वक, पुष्प"
+    },
+    {
+      id: 53,
+      hindiName: "कण्टकारी",
+      karma: "कासहर",
+      family: "Solanaceae",
+      latin: "Solanum surattense / xanthocarpum",
+      synonyms: "दुःस्पर्शा, क्षुद्रा, व्याघ्री, निदिग्धिका, कटेरी",
+      english: "Yellow berried nightshade",
+      constituents: "Diosgenin, KNO3, solasodine",
+      morphology: "प्रसरी क्षुप",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "कास, ज्वर, कफवातशामक, पीनस, पार्श्वपीडा, कृमि, हृद्रोग, मूत्रल",
+      formulations: "कण्टकारी घृत, व्याघ्रीहरीतकी",
+      dose: "40-80 ml (क्वाथ)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 54,
+      hindiName: "कपिकच्छु",
+      karma: "वृष्य",
+      family: "Leguminosae",
+      latin: "Mucuna pruriens / prurita",
+      synonyms: "आत्मगुप्ता, मर्कटी, कण्डुरा, शुकशिम्बी, केवांच",
+      english: "Cowhage / Velvet bean",
+      constituents: "Prurienine, L-dopa",
+      morphology: "लता / क्षुप",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर, तिक्त",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "वाजीकर, बृंहण, कफवातशामक, दौर्बल्यहर",
+      formulations: "वानरी गुटिका, माषबलादि पाचन",
+      dose: "3-6 gm (बीज)",
+      partUsed: "बीज, रोम, मूल"
+    },
+    {
+      id: 55,
+      hindiName: "कर्कटशृंगी",
+      karma: "कासहर",
+      family: "Anacardiaceae",
+      latin: "Pistacia integerrima",
+      synonyms: "अजशृंगी, कलीर, विषाणिका, काकड़ासिंगी",
+      english: "Zebra wood / Karkatshringi",
+      constituents: "Tannin, Volatile oil",
+      morphology: "वृक्ष 40 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "कफवातहर, क्षय, ज्वर, तृष्णा, कास, हिक्का, अरुचि, वमनहर",
+      formulations: "शृंग्यादि चूर्ण, बालचतुर्भद्रा",
+      dose: "1-3 gm",
+      partUsed: "कोष (गॉल / शृंगी)"
+    },
+    {
+      id: 56,
+      hindiName: "कर्पूर",
+      karma: "छेदन / दाहप्रशमन",
+      family: "Lauraceae",
+      latin: "Cinnamomum camphora",
+      synonyms: "घनसार, चन्द्र, हिमवाह, कपूर",
+      english: "Camphor",
+      constituents: "Camphor oil, camphor",
+      morphology: "वृक्ष",
+      guna: "लघु, तीक्ष्ण",
+      rasa: "तिक्त, कटु, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "शीतल, चक्षुष्य, लेखन, कफपित्तविषहर, दाह, तृष्णा, मुखमेदगन्धहर, सुगन्धि",
+      formulations: "कर्पूररस, आसव, अर्क",
+      dose: "125-375 mg",
+      partUsed: "निर्यास / सत्व"
+    },
+    {
+      id: 57,
+      hindiName: "कटुकी",
+      karma: "पित्तविरेचन",
+      family: "Scrophulariaceae",
+      latin: "Picrorhiza kurroa",
+      synonyms: "तिक्ता, कटुरोहिणी, काण्डरुहा, मत्स्यशकला, कृष्णभेदा, शतपर्वा, कुटकी",
+      english: "Picrorhiza / Kutki",
+      constituents: "Picrorhizin, Kutkin",
+      morphology: "क्षुप",
+      guna: "रूक्ष, लघु",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "भेदनी, दीपनी, कफपित्तज्वरहर, प्रमेह, दाह, कृमि, कुष्ठहर",
+      formulations: "आरोग्यवर्धिनी, तिक्तादि क्वाथ",
+      dose: "0.5-1 gm (विरेचन 3-6 gm)",
+      partUsed: "भौमिक काण्ड"
+    },
+    {
+      id: 58,
+      hindiName: "खदिर",
+      karma: "कुष्ठघ्न",
+      family: "Leguminosae",
+      latin: "Acacia catechu",
+      synonyms: "रक्तसार, दन्तधावन, बालपत्र, कण्टकी, खैर",
+      english: "Cutch tree",
+      constituents: "Catechin, catechu-tannic acid",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "शीतल, श्वास, कफपित्त, कास, कुष्ठ, व्रण, प्रमेह, ज्वरघ्न, रक्तपित्तहर",
+      formulations: "खदिरादि वटी, चूर्ण, अरिष्ट",
+      dose: "1-3 gm",
+      partUsed: "त्वक, सार (कत्था)"
+    },
+    {
+      id: 59,
+      hindiName: "किराततिक्त",
+      karma: "ज्वरघ्न",
+      family: "Gentianaceae",
+      latin: "Swertia chirayata",
+      synonyms: "किरात, चिरायता",
+      english: "Chiretta",
+      constituents: "Mangiferin, Gentianine, chiratin",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "सारक, शीतल, सन्निपातज्वर, श्वास, कफपित्त, कास, शोथ, कुष्ठ, व्रण, कृमिहर",
+      formulations: "सुदर्शन चूर्ण, किरातादि क्वाथ",
+      dose: "1-3 gm",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 60,
+      hindiName: "कुमारी",
+      karma: "पित्तविरेचन",
+      family: "Liliaceae",
+      latin: "Aloe vera / barbadensis",
+      synonyms: "गृहकन्या, घृतकुमारी, ग्वारपाठा",
+      english: "Indian aloe / Aloe vera",
+      constituents: "Aloin, barbaloin",
+      morphology: "क्षुप 2 फीट",
+      guna: "गुरु, स्निग्ध, पिच्छिल",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण / शीत",
+      indications: "वातपित्तहर, वृष्य, चक्षुष्य, रसायन, गुल्म, प्लीहा, यकृत, अग्निदग्ध, रेचनी, अनार्तव",
+      formulations: "कुमार्यासव, कुमारिकावटी, रजःप्रवर्तनीवटी, कुमारिकापाक",
+      dose: "10-20 ml (स्वरस)",
+      partUsed: "पत्र, एलुआ"
+    },
+    {
+      id: 61,
+      hindiName: "कुपीलु",
+      karma: "आक्षेपजनन / उत्तेजक",
+      family: "Loganiaceae",
+      latin: "Strychnos nux-vomica",
+      synonyms: "विषतिन्दुक, काकातिन्दुक, कुचला",
+      english: "Nux-vomica",
+      constituents: "Strychnine, Brucine",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "मदकारक, कफपित्तहर, व्यथाहर (वेदना), ग्राही, पक्षाघात, वाजीकर, आमवात",
+      formulations: "विषतिन्दुक वटी, नवजीवन रस",
+      dose: "60-250 mg (शोधित)",
+      partUsed: "बीज मज्जा"
+    },
+    {
+      id: 62,
+      hindiName: "कुंकुम",
+      karma: "वर्णकर",
+      family: "Iridaceae",
+      latin: "Crocus sativus",
+      synonyms: "घृसृण, रक्त, बाह्लीक, काश्मीर, केसर",
+      english: "Saffron",
+      constituents: "Volatile oil, Crocin, picrocrocin",
+      morphology: "क्षुप",
+      guna: "स्निग्ध",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "वर्ण्य, शिरोरोग, कृमि, व्यंग (झांई), त्रिदोषहर",
+      formulations: "कुंकुमादि घृत, तैल",
+      dose: "250-500 mg",
+      partUsed: "पुष्प केसर (वर्तिकाग्र)"
+    },
+    {
+      id: 63,
+      hindiName: "कूष्माण्ड",
+      karma: "मेध्य / वृष्य",
+      family: "Cucurbitaceae",
+      latin: "Benincasa hispida",
+      synonyms: "पुष्पफल, वल्लीफल, बृहत्फल, पेठा",
+      english: "White gourd melon / Ash gourd",
+      constituents: "Cucurbitine, triterpenes",
+      morphology: "लता / क्षुप",
+      guna: "लघु, स्निग्ध",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "बस्तिशोधक, मेध्य, अम्लपित्तहर, पित्तशामक, वृष्य, त्रिदोषहर",
+      formulations: "कूष्माण्ड घृत",
+      dose: "10-20 ml (स्वरस)",
+      partUsed: "फल, बीज, तैल"
+    },
+    {
+      id: 64,
+      hindiName: "लवंग",
+      karma: "दीपन / पाचन",
+      family: "Myrtaceae",
+      latin: "Syzygium aromaticum",
+      synonyms: "देवकुसुम, श्रीप्रसून, चन्दनपुष्पक, वारिज, लौंग",
+      english: "Clove",
+      constituents: "Vitamins, Volatile oil, Eugenol",
+      morphology: "वृक्ष 30 फीट",
+      guna: "लघु, स्निग्ध",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "चक्षुष्य, कफपित्तशामक, तृष्णा, छर्दि, आध्मान, शूलहर, कास, हिक्का, क्षय, अम्लपित्तहर, दन्तपीडाहर",
+      formulations: "लवंगादि चूर्ण, वटी",
+      dose: "0.5-1 gm",
+      partUsed: "पुष्पकलिका"
+    },
+    {
+      id: 65,
+      hindiName: "कुटज",
+      karma: "अतिसारघ्न / ग्राही",
+      family: "Apocynaceae",
+      latin: "Holarrhena antidysenterica",
+      synonyms: "गिरिमल्लिका, वत्सक, कलिंग, इन्द्रवृक्ष, कुड़ा",
+      english: "Kurchi / Kutaj",
+      constituents: "Conessine, kurchicine",
+      morphology: "वृक्ष 40 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "अर्श, अतिसार, पित्तरक्त, कफ, तृष्णा, कुष्ठहर",
+      formulations: "कुटजारिष्ट, अवलेह, कुटजघन वटी",
+      dose: "3-6 gm",
+      partUsed: "त्वक, बीज"
+    },
+    {
+      id: 66,
+      hindiName: "लोध्र",
+      karma: "आर्तवसंग्रहणीय",
+      family: "Symplocaceae",
+      latin: "Symplocos racemosa",
+      synonyms: "स्थूलवल्कल, लोध",
+      english: "Symplocos / Lodhra",
+      constituents: "Loturine, loturidine",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "ग्राही, चक्षुष्य, कफपित्तहर, रक्तपित्त, रक्तप्रदर, अतिसार, प्रवाहिका, श्लीपद, शोषहर",
+      formulations: "लोध्रासव, पुष्यानुग चूर्ण",
+      dose: "1-3 gm",
+      partUsed: "त्वक"
+    },
+    {
+      id: 67,
+      hindiName: "मदनफल",
+      karma: "वामक",
+      family: "Rubiaceae",
+      latin: "Randia spinosa / Catunaregam spinosa",
+      synonyms: "छर्दन, पिण्डी, शल्यक, विषपुष्पक, मैनफल",
+      english: "Emetic nut",
+      constituents: "Saponin",
+      morphology: "वृक्ष 25 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, मधुर, तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "लेखन, वामक, विद्रधिहर, प्रतिश्याय, व्रण, कुष्ठ, कफ, आनाह, गुल्म",
+      formulations: "मदनफलादि योग",
+      dose: "1-2 gm (वमन 3-6 gm)",
+      partUsed: "फल, बीज"
+    },
+    {
+      id: 68,
+      hindiName: "मंजिष्ठा",
+      karma: "रक्तशोधक",
+      family: "Rubiaceae",
+      latin: "Rubia cordifolia",
+      synonyms: "विकास, योजनवल्ली, मंजीठ",
+      english: "Indian madder",
+      constituents: "Manjistin, purpurin",
+      morphology: "लता",
+      guna: "गुरु, रूक्ष",
+      rasa: "तिक्त, कषाय, मधुर",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "स्वरवर्णकर, विष, कफ, शोथ, योनिरोग, कर्णरोग, रक्तदोष, विसर्प, व्रण, प्रमेहहर",
+      formulations: "मंजिष्ठादि चूर्ण, क्वाथ",
+      dose: "1-3 gm",
+      partUsed: "मूल"
+    },
+    {
+      id: 69,
+      hindiName: "मरिच",
+      karma: "दीपन",
+      family: "Piperaceae",
+      latin: "Piper nigrum",
+      synonyms: "वेल्लज, कृष्ण, ऊषण, सुवृत्त, काली मिर्च",
+      english: "Black pepper",
+      constituents: "Piperine, Volatile oil",
+      morphology: "लता",
+      guna: "लघु, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "दीपन, कफवात, श्वास, शूल, कृमि",
+      formulations: "त्रिकटु, मरिच्यादि वटी, तैल, चूर्ण",
+      dose: "0.5-1 gm",
+      partUsed: "फल"
+    },
+    {
+      id: 70,
+      hindiName: "मार्कण्डिका",
+      karma: "मृदुविरेचन",
+      family: "Caesalpinioideae",
+      latin: "Cassia angustifolia",
+      synonyms: "सनाय, मार्कण्डिका, स्वर्णपत्री",
+      english: "Indian senna",
+      constituents: "Sennosides",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त, मधुर, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "मृदुरेचनी, कुष्ठ, उभयलोभागहर, विष, दुर्गन्ध, कासहर, गुल्म, उदर",
+      formulations: "पञ्चसकार चूर्ण",
+      dose: "2-5 gm",
+      partUsed: "पत्र, फली"
+    },
+    {
+      id: 71,
+      hindiName: "मूसली",
+      karma: "वृष्य / रसायन",
+      family: "Liliaceae",
+      latin: "Asparagus adscendens / sativus",
+      synonyms: "सफेद मूसली, मुशली",
+      english: "Safed musli",
+      constituents: "Asparagine, saponins",
+      morphology: "क्षुप",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "वृष्य, बृंहण, रसायन, गुरुपानी, अर्श, वातशामक",
+      formulations: "मुसली पाक",
+      dose: "3-6 gm",
+      partUsed: "कन्द (मूल)"
+    },
+    {
+      id: 72,
+      hindiName: "मुस्तक",
+      karma: "दीपन / पाचन",
+      family: "Cyperaceae",
+      latin: "Cyperus rotundus",
+      synonyms: "वारिद, मोथा, नागरमोथा",
+      english: "Nut grass",
+      constituents: "Cyperene, volatile oil",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कटु, कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "ग्राही, दीपन, पाचन, कफ, पित्त, तृष्णा, अरुचि, ज्वर, अतिसार, ग्रहणी",
+      formulations: "मुस्तकादि क्वाथ, अरिष्ट, चूर्ण",
+      dose: "3-6 gm",
+      partUsed: "कन्द (मूल)"
+    },
+    {
+      id: 73,
+      hindiName: "नागकेशर",
+      karma: "रक्तस्तम्भन / शोथहर",
+      family: "Guttiferae",
+      latin: "Mesua ferrea",
+      synonyms: "नागपुष्प, चाम्पेय, नागचम्पा, पीलानागकेशर",
+      english: "Ceylon ironwood / Nagkesar",
+      constituents: "Mesuol, fixed oil",
+      morphology: "मध्यम वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "आमपाचन, ज्वर, कण्डू, स्वेद, कुष्ठ, पित्त, विष, रक्तपित्त, प्रदर, अतिसार, अर्श",
+      formulations: "नागकेशरचूर्ण, पुष्यानुग चूर्ण",
+      dose: "1-3 gm",
+      partUsed: "पुंकेशर"
+    },
+    {
+      id: 74,
+      hindiName: "निम्ब",
+      karma: "कण्डूघ्न / कुष्ठघ्न",
+      family: "Meliaceae",
+      latin: "Azadirachta indica",
+      synonyms: "पिचुमर्द, अरिष्ट, हिंगुनिर्यास, नीम",
+      english: "Margosa tree / Neem",
+      constituents: "Nimbine, tannin, azadirachtin",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "चक्षुष्य, कृमि, विष, अरोचक, कुष्ठ, गुल्म, मेह, भेदन, ज्वर, व्रण, कफपित्तहर",
+      formulations: "निम्बादि तैल, चूर्ण, अरिष्ट",
+      dose: "1-3 gm (चूर्ण), 10-20 ml (स्वरस)",
+      partUsed: "पत्र, बीज, फल, मूल, त्वक"
+    },
+    {
+      id: 75,
+      hindiName: "निर्गुण्डी",
+      karma: "वेदनास्थापन",
+      family: "Verbenaceae",
+      latin: "Vitex negundo",
+      synonyms: "सम्भालू, सिन्दुवार, हरेणुका",
+      english: "Five leaved chaste tree",
+      constituents: "Volatile oil, vitexin",
+      morphology: "गुल्म / वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "केश्य, नेत्रहित, शूल, शोथ, आमवात, कृमि, कुष्ठ, अरुचि, ज्वर",
+      formulations: "निर्गुण्डी क्वाथ, तैल",
+      dose: "1-3 gm (चूर्ण), 10-20 ml (क्वाथ)",
+      partUsed: "मूल, पत्र, बीज"
+    },
+    {
+      id: 76,
+      hindiName: "पलाश",
+      karma: "कृमिघ्न",
+      family: "Leguminosae",
+      latin: "Butea monosperma",
+      synonyms: "किंशुक, रक्तपुष्प, क्षारश्रेष्ठ, ब्रह्मवृक्ष, समिद्वर, टेसू, ढाक",
+      english: "Flame of the forest",
+      constituents: "Kinotannic acid, palasonin",
+      morphology: "वृक्ष 40 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "कटु, तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "दीपन, भग्नसंधानकर, ग्रहणी, अर्श, कृमि, वृष्य, वातरक्त, कुष्ठ, प्रमेह",
+      formulations: "पलाशक्षार घृत",
+      dose: "3-6 gm",
+      partUsed: "पुष्प, बीज, त्वक, निर्यास"
+    },
+    {
+      id: 77,
+      hindiName: "पलाण्डु",
+      karma: "वेदनास्थापन",
+      family: "Liliaceae",
+      latin: "Allium cepa",
+      synonyms: "दुर्गन्ध, यवनेष्ठ, मुखदूषक, प्याज",
+      english: "Onion",
+      constituents: "Allyl-propyl disulphide",
+      morphology: "क्षुप",
+      guna: "स्निग्ध, तीक्ष्ण",
+      rasa: "मधुर, कटु",
+      vipaka: "मधुर",
+      virya: "अनुष्ण (किञ्चित् उष्ण)",
+      indications: "कफकारक, वातहर, वृष्य",
+      formulations: "पलाण्डु रस / तैल",
+      dose: "1-3 gm / रस अनुसार",
+      partUsed: "बीज, कन्द"
+    },
+    {
+      id: 78,
+      hindiName: "पाषाणभेद",
+      karma: "अश्मरी भेदन",
+      family: "Saxifragaceae",
+      latin: "Bergenia ligulata",
+      synonyms: "पाषाणभेदी, शिलाभेद",
+      english: "Bergenia / Pasanbheda",
+      constituents: "Tannic acid, bergenin",
+      morphology: "क्षुप",
+      guna: "लघु, स्निग्ध, तीक्ष्ण",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "बस्तिशोधन, भेदक, गुल्म, पथरी (अश्मरी), हृद्रोग, योनिरोग, प्रमेह, प्लीहा, शूल",
+      formulations: "पाषाणभेदादि क्वाथ, चूर्ण",
+      dose: "3-6 gm",
+      partUsed: "मूल (राइजोम)"
+    },
+    {
+      id: 79,
+      hindiName: "पाटला",
+      karma: "शोषहर",
+      family: "Bignoniaceae",
+      latin: "Stereospermum suaveolens",
+      synonyms: "मधुदूती, अतिवल्लभा, ताम्रपुष्पी, कृष्णला, अमोघा, पाढल",
+      english: "Trumpet flower tree",
+      constituents: "Lapachol, bitter substances",
+      morphology: "वृक्ष 60 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "अनुष्णशीत",
+      indications: "त्रिदोषहर, अरुचि, श्वास, शोथ, रक्त, छर्दि, हिक्का, तृषाहर, कण्ठ्य",
+      formulations: "दशमूलारिष्ट",
+      dose: "50-100 ml (क्वाथ)",
+      partUsed: "मूल, त्वक, पुष्प, फल"
+    },
+    {
+      id: 80,
+      hindiName: "पटोल",
+      karma: "ज्वरघ्न / पित्तशामक",
+      family: "Cucurbitaceae",
+      latin: "Trichosanthes dioica",
+      synonyms: "कुलक, कर्कशच्छद, राजीफल, बीजगर्भ, परवल",
+      english: "Pointed Gourd",
+      constituents: "Carbohydrate, cucurbitacins",
+      morphology: "लता / क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "पाचन, हृद्य, वृष्य, अग्निदीपन, कास, ज्वर, त्रिदोष, कृमिहर",
+      formulations: "पटोलादि चूर्ण, क्वाथ",
+      dose: "10-20 ml (स्वरस)",
+      partUsed: "पत्र, मूल, पंचांग"
+    },
+    {
+      id: 81,
+      hindiName: "पिप्पली",
+      karma: "कासहर / रसायन",
+      family: "Piperaceae",
+      latin: "Piper longum",
+      synonyms: "मागधी, वैदही, कृष्णा, कणा, चपला, तीक्ष्णातण्डुला, ऊषणा, शोण्डी, कोला, पीपल",
+      english: "Long pepper",
+      constituents: "Piperine, Volatile oil",
+      morphology: "लता / क्षुप",
+      guna: "लघु, स्निग्ध, तीक्ष्ण",
+      rasa: "कटु",
+      vipaka: "मधुर",
+      virya: "अनुष्णशीत",
+      indications: "श्वास, कास, कुष्ठ, गुल्म, अर्श, कफहर, वृष्य, अग्निवर्धक, जीर्णज्वर",
+      formulations: "गुडपिप्पली, पिप्पल्यासव, वर्धमान पिप्पली",
+      dose: "0.5-1 gm",
+      partUsed: "फल, मूल (पिप्पलीमूल)"
+    },
+    {
+      id: 82,
+      hindiName: "पुनर्नवा",
+      karma: "मूत्रविरेचनीय / शोथहर",
+      family: "Nyctaginaceae",
+      latin: "Boerhavia diffusa",
+      synonyms: "पुनर्नवा, शोथघ्नी, वर्षाभू, गदहपुरना, साठी",
+      english: "Spreading Hogweed",
+      constituents: "KNO3, Sulphate, punarnavine",
+      morphology: "प्रसरी क्षुप",
+      guna: "लघु, रूक्ष",
+      rasa: "मधुर, तिक्त, कषाय",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "संग्राही, रक्तवर्धक, उदररोग, विष, अग्निदीपक, शोथ, पाण्डुहर",
+      formulations: "पुनर्नवाष्टक, पुनर्नवासव, पुनर्नवा मण्डूर",
+      dose: "1-3 gm (चूर्ण), 10-20 ml (स्वरस)",
+      partUsed: "मूल, बीज, पंचांग"
+    },
+    {
+      id: 83,
+      hindiName: "रास्ना",
+      karma: "वेदनास्थापन / वातहर",
+      family: "Compositae",
+      latin: "Pluchea lanceolata",
+      synonyms: "युक्ता, एलापर्णी, सुरभी",
+      english: "Rasna",
+      constituents: "Quercetin, pluchine",
+      morphology: "क्षुप",
+      guna: "गुरु",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "उदररोग, विष, वातविकार, वातरक्त, सिध्महर",
+      formulations: "रास्नादि क्वाथ, घृत, गुग्गुल",
+      dose: "50-100 ml (क्वाथ)",
+      partUsed: "पत्र, मूल"
+    },
+    {
+      id: 84,
+      hindiName: "लशुन",
+      karma: "वृष्य / वातहर",
+      family: "Liliaceae",
+      latin: "Allium sativum",
+      synonyms: "उग्रगन्ध, यवनेष्ठ, लहसुन",
+      english: "Garlic",
+      constituents: "Allyl-propyl sulphide, allicin",
+      morphology: "क्षुप",
+      guna: "स्निग्ध, तीक्ष्ण, गुरु, पिच्छिल, सर",
+      rasa: "कटु (पंचरस अम्लरहित)",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "बृंहण, पाचन, सर, सन्धानकर, कण्ठ्य, बलवर्णकर, मेध्य, रसायन, चक्षुष्य, हृद्रोग, ज्वर, कुक्षिशूल, गुल्म, अर्श, कफवातहर",
+      formulations: "लशुन तैल, लशुनादि वटी",
+      dose: "3-6 gm",
+      partUsed: "कन्द, तैल"
+    },
+    {
+      id: 85,
+      hindiName: "सैरेयक",
+      karma: "कुष्ठघ्न",
+      family: "Acanthaceae",
+      latin: "Barleria prionitis",
+      synonyms: "सहचर, झिण्टी, पियाबासा, कटसरैया",
+      english: "Porcupine flower",
+      constituents: "Iridoide glycosides, potassium",
+      morphology: "गुल्म",
+      guna: "लघु",
+      rasa: "तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "कुष्ठ, वातरक्त, कण्डू, विषहर, केशरंजक",
+      formulations: "सैरेयकादि तैल",
+      dose: "10-20 ml (क्वाथ)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 86,
+      hindiName: "शल्लकी",
+      karma: "पुरीषसंग्रहणीय / शोथहर",
+      family: "Burseraceae",
+      latin: "Boswellia serrata",
+      synonyms: "सुस्रवा, गजभक्ष्या, सलाई, कुन्दुरु",
+      english: "Indian olibanum tree / Boswellia",
+      constituents: "Oleo-resin gum, Boswellic acid",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "कषाय, तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "पित्त, श्लेष्म, अतिसारहर, रक्तपित्त, व्रणहर, पुष्टिकर, अर्शहर",
+      formulations: "शल्लकी निर्यास योग",
+      dose: "1-3 gm",
+      partUsed: "निर्यास"
+    },
+    {
+      id: 87,
+      hindiName: "सप्तपर्ण",
+      karma: "विषमज्वरघ्न",
+      family: "Apocynaceae",
+      latin: "Alstonia scholaris",
+      synonyms: "विशालत्वक, शारद, विषच्छद, छितवन",
+      english: "Devil's tree / Blackboard tree",
+      constituents: "Ditamine, echitamine",
+      morphology: "वृक्ष",
+      guna: "लघु, स्निग्ध",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "व्रण, वातकफहर, कुष्ठ, जन्तुघ्न, दीपन, गुल्महर, श्वास, विषमज्वरहर",
+      formulations: "सप्तच्छदादि क्वाथ, वटी, तैल",
+      dose: "50-100 ml (क्वाथ)",
+      partUsed: "त्वक"
+    },
+    {
+      id: 88,
+      hindiName: "सर्पगन्धा",
+      karma: "निद्राजनन",
+      family: "Apocynaceae",
+      latin: "Rauwolfia serpentina",
+      synonyms: "चन्द्रमार, धवलविटप, सर्पगंधा",
+      english: "Rauwolfia / Indian snakeroot",
+      constituents: "Reserpine, ajmaline",
+      morphology: "क्षुप",
+      guna: "रूक्ष, तीक्ष्ण",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अनिद्रा, अपस्मारहर, मानसिकव्याधिहर, रक्तचापशामक",
+      formulations: "सर्पगन्धाघन वटी",
+      dose: "1-2 gm (चूर्ण), 250-500 mg (घन)",
+      partUsed: "मूल"
+    },
+    {
+      id: 89,
+      hindiName: "सारिवा",
+      karma: "रक्तशोधक / दाहप्रशमन",
+      family: "Asclepiadaceae",
+      latin: "Hemidesmus indicus",
+      synonyms: "उत्पलसारिवा, गोपवल्ली, अनन्तमूल, कपूरी, सरीवा",
+      english: "Indian sarsaparilla",
+      constituents: "Methoxy salicylic aldehyde",
+      morphology: "लता",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर, तिक्त",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "शुक्रकर, अग्निमांद्य, अरुचि, विषनाशन, त्रिदोषहर, रक्तप्रदरहर",
+      formulations: "सारिवाद्यासव, क्वाथ, अवलेह",
+      dose: "5-10 gm",
+      partUsed: "मूल"
+    },
+    {
+      id: 90,
+      hindiName: "शालपर्णी",
+      karma: "बृंहण / वातहर",
+      family: "Leguminosae",
+      latin: "Desmodium gangeticum",
+      synonyms: "विदारीगन्धा, अंशुमती, सरिवन",
+      english: "Salparni",
+      constituents: "Resin, alkaloids",
+      morphology: "क्षुप 4 फीट",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर, तिक्त",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "वातनाशन, ज्वर, श्वास, अतिसार, शोष, त्रिदोषनाशक, रसायन, विष, कृमिहर",
+      formulations: "शालपर्ण्यादि, दशमूलारिष्ट",
+      dose: "50-100 ml (क्वाथ)",
+      partUsed: "पंचांग, मूल"
+    },
+    {
+      id: 91,
+      hindiName: "शाल्मली",
+      karma: "पुरीषसंग्रहणीय / वाजीकर",
+      family: "Bombacaceae",
+      latin: "Salmalia malabarica / Bombax ceiba",
+      synonyms: "मोचा, पिच्छिल, रक्तपुष्प, स्थिरायु, कण्टकाढ्य, तुलिनी, सेमल",
+      english: "Silk cotton tree",
+      constituents: "Tannic acid, Gallic acid",
+      morphology: "वृक्ष",
+      guna: "लघु, स्निग्ध, पिच्छिल",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "शीतल, रसायन, वातरक्त, रक्तपित्त, संदाही, वृष्य, पौष्टिक, युवानपिडिकाहर",
+      formulations: "शाल्मलि घृत, मोचरस योग",
+      dose: "3-6 gm",
+      partUsed: "मूल, पुष्प, फल, निर्यास (मोचरस)"
+    },
+    {
+      id: 92,
+      hindiName: "शंखपुष्पी",
+      karma: "मेध्य",
+      family: "Convolvulaceae",
+      latin: "Convolvulus pluricaulis",
+      synonyms: "क्षीरपुष्पी, मांगल्यकुसुमा",
+      english: "Shankhpushpi",
+      constituents: "Shankhpushpine, alkaloids",
+      morphology: "क्षुप",
+      guna: "स्निग्ध, पिच्छिल",
+      rasa: "तिक्त",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "सर, मेध्य, वृष्य, रसायन, मानसरोगहर, अपस्मार, विष, कुष्ठहर, स्मृति-कान्तिप्रद",
+      formulations: "शंखपुष्पी पाक, मेध्यरसायन",
+      dose: "10-20 ml (स्वरस), 3-6 gm (चूर्ण)",
+      partUsed: "पंचांग"
+    },
+    {
+      id: 93,
+      hindiName: "शतावरी",
+      karma: "रसायन / वृष्य",
+      family: "Liliaceae",
+      latin: "Asparagus racemosus",
+      synonyms: "बहुसुता, शतवीर्या, शतमूली, अतिरसा",
+      english: "Wild asparagus / Shatavari",
+      constituents: "Saponin (Shatavarin)",
+      morphology: "लता / क्षुप",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर, तिक्त",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "रसायन, मेध्य, अग्निवर्धक, पुष्टिदायक, स्तन्यवर्धक, शुक्रवर्धक, चक्षुष्य, वातपित्तहर, शोषहर",
+      formulations: "शतावरी घृत, नारायण तैल, विष्णु तैल",
+      dose: "3-6 gm",
+      partUsed: "कन्द (मूल)"
+    },
+    {
+      id: 94,
+      hindiName: "शतपुष्पा",
+      karma: "वातानुलोमन",
+      family: "Umbelliferae",
+      latin: "Anethum sowa",
+      synonyms: "मिसि, सोया",
+      english: "Dill seed / Sowa",
+      constituents: "Volatile oil, carvone, dillapiole",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अग्निदीपक, तीक्ष्ण, वातानुलोमन, व्रण, शूल, नेत्ररोगहर",
+      formulations: "शतपुष्पार्क, तैल",
+      dose: "1-3 gm",
+      partUsed: "फल (बीज), अर्क, तैल"
+    },
+    {
+      id: 95,
+      hindiName: "शोभाञ्जन",
+      karma: "स्वेदोपग / शोथहर",
+      family: "Moringaceae",
+      latin: "Moringa oleifera",
+      synonyms: "शिग्रु, तीक्ष्णगन्धा, मोचक, अक्षीव, सहिजन",
+      english: "Drumstick plant / Moringa",
+      constituents: "Moringine, Pterygospermin",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अग्निदीपक, तीक्ष्ण, चक्षुष्य, कृमि, मेदोरोग, अपची, विष, गलगण्ड, व्रणहर, वेदनाहर",
+      formulations: "शोभाञ्जनादि लेप",
+      dose: "1-3 gm (बीज/त्वक)",
+      partUsed: "बीज, मूलत्वक, पत्र"
+    },
+    {
+      id: 96,
+      hindiName: "शिरीष",
+      karma: "विषघ्न",
+      family: "Mimosoideae",
+      latin: "Albizia lebbeck",
+      synonyms: "शुक्रतरु, कपितन, भण्डीर, शुकप्रिय, सिरस",
+      english: "Lebbeck tree / Siris",
+      constituents: "Tannin, Saponin",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कषाय, तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "ईषद् उष्ण",
+      indications: "वातहर, शुक्रस्तम्भन, शोथ, विष, कास, गण्डमालाहर",
+      formulations: "महाशिरीष अगद, शिरीषारिष्ट",
+      dose: "3-6 gm",
+      partUsed: "त्वक, पत्र, बीज, पुष्प"
+    },
+    {
+      id: 97,
+      hindiName: "श्योनाक",
+      karma: "उपशोषक / शोथहर",
+      family: "Bignoniaceae",
+      latin: "Oroxylum indicum",
+      synonyms: "टुण्टुक, कट्वंग, अङ्क, पृथुशिम्ब, सोनापाठा",
+      english: "Indian trumpet tree",
+      constituents: "Oroxylin, Baicalein",
+      morphology: "वृक्ष 40 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "मधुर, तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अग्निदीपक, मलसंग्राहक, शोथ, अतिसार, आमातिसार, संग्रहणी, कर्णस्राव-शूलहर",
+      formulations: "बृहत्पञ्चमूल क्वाथ",
+      dose: "3-6 gm",
+      partUsed: "मूलत्वक"
+    },
+    {
+      id: 98,
+      hindiName: "तालीस",
+      karma: "छेदन / कासहर",
+      family: "Pinaceae",
+      latin: "Abies webbiana",
+      synonyms: "तालीसपत्र, धात्रीपत्र, शुकोदर",
+      english: "Himalayan silver fir",
+      constituents: "Volatile oil, taxine",
+      morphology: "वृक्ष",
+      guna: "लघु, तीक्ष्ण",
+      rasa: "तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "श्वास, कास, कफवात, अरुचि, गुल्म, आम, अग्निमांद्य, क्षयरोगहर",
+      formulations: "तालिसादि चूर्ण, वटी",
+      dose: "0.5-2 gm",
+      partUsed: "पत्र"
+    },
+    {
+      id: 99,
+      hindiName: "तिल",
+      karma: "केश्य / बृंहण",
+      family: "Pedaliaceae",
+      latin: "Sesamum indicum",
+      synonyms: "होमधान्य, जटिल, तिल",
+      english: "Sesame",
+      constituents: "Vit. A, B, C, Ca, Fat, sesamin",
+      morphology: "क्षुप",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर, कषाय, तिक्त",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "बल्य, केश्य, त्वच्य, दन्त्य, ग्राही, अग्निमतिप्रद, अल्पमूत्रकर, कृष्णतिल श्रेष्ठ, वीर्यप्रद",
+      formulations: "तिलादि गुटिका, तिल तैल",
+      dose: "3-6 gm (बीज), 10-20 ml (तैल)",
+      partUsed: "बीज, तैल"
+    },
+    {
+      id: 100,
+      hindiName: "त्रिवृत्",
+      karma: "सुखविरेचन",
+      family: "Convolvulaceae",
+      latin: "Operculina turpethum",
+      synonyms: "त्रिभण्डी, सरला, रेचनी, सुवहा, निशोथ",
+      english: "Indian jalap / Turpeth",
+      constituents: "Turpethin",
+      morphology: "लता / क्षुप",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "तिक्त, कटु",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "रेचन, वातहर, पित्तज्वर, कफ, पित्त, शोथ, उदररोगहर, कामला, अर्शहर",
+      formulations: "त्रिवृत् चूर्ण, गुटिका, क्वाथ, घृत",
+      dose: "1-3 gm",
+      partUsed: "मूलत्वक"
+    },
+    {
+      id: 101,
+      hindiName: "तुलसी",
+      karma: "विषमज्वरघ्न",
+      family: "Labiatae",
+      latin: "Ocimum sanctum / tenuiflorum",
+      synonyms: "सुरसा, अपेतराक्षसी, भूतघ्नी, बहुमंजरी, देवदुन्दुभी",
+      english: "Holy basil / Tulsi",
+      constituents: "Volatile oil, phenol, ascorbic acid, eugenol",
+      morphology: "क्षुप 4 फीट",
+      guna: "लघु, रूक्ष",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अग्निदीपक, कुष्ठ, पार्श्वशूलहर, बालकफहर, श्वास, कास, कृमि, वीर्यस्तम्भक",
+      formulations: "तुलसी अर्क, क्वाथ",
+      dose: "1-3 gm (चूर्ण), 10-20 ml (स्वरस)",
+      partUsed: "पत्र, पुष्प, बीज, मूल"
+    },
+    {
+      id: 102,
+      hindiName: "त्वक्",
+      karma: "छेदन",
+      family: "Lauraceae",
+      latin: "Cinnamomum zeylanicum / verum",
+      synonyms: "उत्कट, दारुसिता, दालचीनी",
+      english: "Cinnamon",
+      constituents: "Eugenol, Cinnamaldehyde",
+      morphology: "वृक्ष 25 फीट",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "स्वादिष्ट, तिक्त, वातपित्तहर, सुगन्धि, शुक्रल, बल्य, मुख-शोष-तृषा-कृमिहर",
+      formulations: "शितोपलादि चूर्ण, त्रिजातक",
+      dose: "1-3 gm",
+      partUsed: "त्वक, तैल, पत्र"
+    },
+    {
+      id: 103,
+      hindiName: "उशीर",
+      karma: "स्तम्भन / दाहप्रशमन",
+      family: "Graminae",
+      latin: "Vetiveria zizanioides",
+      synonyms: "नलद, अमृणाल, खस, समगान्धक",
+      english: "Khaskhas grass / Vetiver",
+      constituents: "Volatile oil, vetiverol",
+      morphology: "क्षुप",
+      guna: "रूक्ष, लघु",
+      rasa: "तिक्त, मधुर",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "स्तम्भन, ज्वर, दाह, अम्लपित्त, तृषा, विष, रक्तविकारहर",
+      formulations: "उशीरासव, षडंगपानीय",
+      dose: "3-6 gm",
+      partUsed: "मूल"
+    },
+    {
+      id: 104,
+      hindiName: "वचा",
+      karma: "संज्ञास्थापन",
+      family: "Araceae",
+      latin: "Acorus calamus",
+      synonyms: "षड्ग्रन्था, गोलोमी, उग्रगन्धा",
+      english: "Sweet flag / Vacha",
+      constituents: "Beta-Asarone, volatile oil",
+      morphology: "क्षुप",
+      guna: "लघु, तीक्ष्ण",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "वामक, अग्निवर्धक, विबन्धहर, आध्मान, शूल, उन्माद, कृमिहर, वाक् शक्तिवर्धक",
+      formulations: "सारस्वत चूर्ण, वचादि चूर्ण",
+      dose: "125-500 mg",
+      partUsed: "मूल, काण्ड"
+    },
+    {
+      id: 105,
+      hindiName: "वरुण",
+      karma: "अश्मरी भेदन",
+      family: "Capparidaceae",
+      latin: "Crataeva nurvala / religiosa",
+      synonyms: "तिक्तशाक, बरना, वरुण",
+      english: "Three-leaved caper / Varuna",
+      constituents: "Saponin, Tannin, lupeol",
+      morphology: "वृक्ष",
+      guna: "लघु, रूक्ष",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "भेदन, मूत्रकृच्छ्रहर, अश्मरीभेदन, गुल्म, वातरक्तहर, वात-पित्तवर्धक, पत्र-मेदहर",
+      formulations: "वरुणादि क्वाथ, घृत",
+      dose: "50-100 ml (क्वाथ), 3-6 gm (चूर्ण)",
+      partUsed: "त्वक, पत्र"
+    },
+    {
+      id: 106,
+      hindiName: "वासा",
+      karma: "कासहर / रक्तपित्तहर",
+      family: "Acanthaceae",
+      latin: "Adhatoda vasica / Justicia adhatoda",
+      synonyms: "सिंहास्य, वाजिदन्त, आटरूषक, अडूसा",
+      english: "Malabar nut / Vasaka",
+      constituents: "Vasicine, Adhatodic acid",
+      morphology: "क्षुप",
+      guna: "रूक्ष, लघु",
+      rasa: "तिक्त, कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "कास, श्वास, रक्तपित्त, ज्वर, प्रमेह, कुष्ठ, क्षयहर, कृमिघ्न",
+      formulations: "वासारिष्ट, वासावलेह",
+      dose: "10-20 ml (स्वरस), 1-3 gm (चूर्ण)",
+      partUsed: "पत्र, मूल, पुष्प"
+    },
+    {
+      id: 107,
+      hindiName: "वट",
+      karma: "योनिदोषहर / स्तम्भन",
+      family: "Moraceae",
+      latin: "Ficus benghalensis",
+      synonyms: "न्यग्रोध, बहुपाद, बड, बरगद",
+      english: "Banyan",
+      constituents: "Tannin, flavonoids",
+      morphology: "वृक्ष",
+      guna: "गुरु, रूक्ष",
+      rasa: "कषाय",
+      vipaka: "कटु",
+      virya: "शीत",
+      indications: "ग्राही, व्रणहर, दाहघ्न, प्रमेह, व्यंग, योनिदोषहर",
+      formulations: "न्यग्रोधादि चूर्ण, घृत",
+      dose: "3-6 gm",
+      partUsed: "फल, क्षीर, प्ररोह, पत्र, त्वक"
+    },
+    {
+      id: 108,
+      hindiName: "वत्सनाभ",
+      karma: "स्वेदजनन / ज्वरघ्न",
+      family: "Ranunculaceae",
+      latin: "Aconitum ferox / chasmanthum",
+      synonyms: "अमृत, विष, मीठाविष",
+      english: "Monk's hood / Aconite",
+      constituents: "Aconitine, Pseudaconitine",
+      morphology: "क्षुप",
+      guna: "रूक्ष, तीक्ष्ण, लघु, व्यवायी, विकासी",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "उष्ण",
+      indications: "ज्वरघ्न, स्वेदजनन, हृदयोत्तेजक, पीड़ाशामक, शोथहर, कफवातहर, बल्य, अग्निमांद्य, ग्रहणी, अतिसारहर",
+      formulations: "आनन्दभैरव रस, रामबाण, कफकेतु",
+      dose: "15-30 mg (शोधित)",
+      partUsed: "मूल (कन्द)"
+    },
+    {
+      id: 109,
+      hindiName: "विदारी",
+      karma: "बृंहण / वृष्य",
+      family: "Leguminosae",
+      latin: "Pueraria tuberosa",
+      synonyms: "स्वादुकन्दा, इक्षुकन्दा, गजवाजिप्रिया, विदारीकन्द, पतालकोहड़ा",
+      english: "Indian kudzu",
+      constituents: "Carbohydrate 64%, daidzein",
+      morphology: "लता / क्षुप",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "बृंहण, स्तन्य-शुक्र-बल-वर्णकर, मूत्रल, पित्तरक्त-वातदाहहर, रसायन",
+      formulations: "विदारीकन्द चूर्ण, घृत",
+      dose: "3-6 gm",
+      partUsed: "कन्द (मूल)"
+    },
+    {
+      id: 110,
+      hindiName: "विडंग",
+      karma: "कृमिघ्न",
+      family: "Myrsinaceae",
+      latin: "Embelia ribes",
+      synonyms: "कृमिघ्न, चित्रतण्डुल, वायविडंग",
+      english: "False black pepper / Vidanga",
+      constituents: "Embelin, christembine",
+      morphology: "लता / गुल्म",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु, कषाय",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "अग्निमांद्य, शूल, आध्मान, उदर, कृमि, वात, विबन्धहर",
+      formulations: "विडंगादि चूर्ण, लौह, तैल",
+      dose: "5-10 gm",
+      partUsed: "फल"
+    },
+    {
+      id: 111,
+      hindiName: "यष्टीमधु",
+      karma: "चक्षुष्य / बल्य",
+      family: "Papilionatae",
+      latin: "Glycyrrhiza glabra",
+      synonyms: "मधुक, क्लीतक, मधुयष्ठी, मुलेठी",
+      english: "Liquorice",
+      constituents: "Glycyrrhizin, glabridin",
+      morphology: "क्षुप 3 फीट",
+      guna: "गुरु, स्निग्ध",
+      rasa: "मधुर",
+      vipaka: "मधुर",
+      virya: "शीत",
+      indications: "चक्षुष्य, बलवर्णकर, शुक्रल, केश्य, पित्तवातरक्तजित्, व्रण, शोथ, विष, छर्दि, क्षयहर",
+      formulations: "यष्ट्यादि चूर्ण, क्वाथ",
+      dose: "3-6 gm",
+      partUsed: "मूल"
+    },
+    {
+      id: 112,
+      hindiName: "यवानी",
+      karma: "दीपन / शूलप्रशमन",
+      family: "Umbelliferae",
+      latin: "Trachyspermum ammi",
+      synonyms: "यवानी, अजमोदिका, दीप्यका, अजवायन",
+      english: "Ajowan",
+      constituents: "Thymol, carvacrol",
+      morphology: "क्षुप",
+      guna: "लघु, रूक्ष, तीक्ष्ण",
+      rasa: "कटु, तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "दीपन, पाचन, रुच्य, पित्तकर, शुक्रशूलहर, वातकफ, उदर-आनाह-गुल्म-प्लीहा-कृमिहर",
+      formulations: "यवानिका चूर्ण, यवानीषाडव, यवान्यार्क",
+      dose: "1-3 gm",
+      partUsed: "फल (बीज)"
+    },
+    {
+      id: 113,
+      hindiName: "देवदारु",
+      karma: "वेदनास्थापन",
+      family: "Pinaceae",
+      latin: "Cedrus deodara",
+      synonyms: "भद्रदारु, सुरभूरुह, देवदार",
+      english: "Himalayan cedar / Deodar",
+      constituents: "Sesquiterpene, himachalol",
+      morphology: "महावृक्ष",
+      guna: "लघु, स्निग्ध",
+      rasa: "तिक्त",
+      vipaka: "कटु",
+      virya: "उष्ण",
+      indications: "विबन्ध, आध्मान, शोथ, तन्द्रा, हिक्का, ज्वर, प्रमेह, पीनस, कास, कण्डू, वात, वेदनाहर",
+      formulations: "देवदार्वादि क्वाथ, तैल",
+      dose: "3-6 gm (चूर्ण), 50-100 ml (क्वाथ)",
+      partUsed: "काण्ड, सार, तैल"
+    }
+  ];
+}
+    /* =========================================================================
+       PASTE YOUR PLANT SCRIPT BELOW (e.g., `function getDrugPlants() { return [...]; }`
+       or `window.DRUG_PLANTS = [...];`).
+       ========================================================================= */
+
+    const fieldLabels = [
+      ['karma','Karma'], ['family','Family'], ['synonyms','Synonyms'], ['english','English name'],
+      ['morphology','Morphology'], ['constituents','Chemical constituents'], ['guna','Guna'],
+      ['rasa','Rasa'], ['vipaka','Vipaka'], ['virya','Virya'], ['indications','Amayika prayoga'],
+      ['formulations','Vishishta yoga'], ['dose','Dose'], ['partUsed','Prayoganga']
+    ];
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('query');
+    const button = document.getElementById('searchButton');
+    const status = document.getElementById('status');
+    const results = document.getElementById('results');
+    const suggestionsBox = document.getElementById('suggestions');
+    let plants = [];
+    let suggestions = [];
+    let activeSuggestion = -1;
+
+    function normalize(value) {
+      return String(value || '').normalize('NFC').toLocaleLowerCase()
+        .replace(/[.,;:()\[\]{}\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    const devConsonants = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'ny',
+      'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+      'क़':'q','ख़':'kh','ग़':'gh','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f'
+    };
+    const devVowels = {'अ':'a','आ':'aa','इ':'i','ई':'ii','उ':'u','ऊ':'uu','ऋ':'ri','ॠ':'rii','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+    const devSigns = {'ा':'aa','ि':'i','ी':'ii','ु':'u','ू':'uu','ृ':'ri','ॄ':'rii','े':'e','ै':'ai','ो':'o','ौ':'au'};
+
+    function transliterateHindi(value) {
+      const chars = Array.from(String(value || '').normalize('NFC'));
+      let result = '';
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (Object.prototype.hasOwnProperty.call(devConsonants, ch)) {
+          result += devConsonants[ch];
+          if (chars[i + 1] === '्') { i++; continue; }
+          if (Object.prototype.hasOwnProperty.call(devSigns, chars[i + 1])) { result += devSigns[chars[++i]]; continue; }
+          if (chars[i + 1] === '़') i++;
+          result += 'a';
+        } else if (Object.prototype.hasOwnProperty.call(devVowels, ch)) result += devVowels[ch];
+        else if (Object.prototype.hasOwnProperty.call(devSigns, ch)) result += devSigns[ch];
+        else if (ch === 'ं' || ch === 'ँ') result += 'n';
+        else if (ch === 'ः') result += 'h';
+        else if (ch === '़' || ch === '्') { /* handled with the preceding letter */ }
+        else if (ch === '।' || ch === '॥') result += ' ';
+        else result += ch;
+      }
+      return result;
+    }
+
+    function searchText(plant) {
+      const values = Object.keys(plant || {}).map(function (key) { return plant[key]; })
+        .filter(function (value) { return value !== null && value !== undefined; })
+        .map(String);
+      const romanized = values.map(function (value) {
+        const full = transliterateHindi(value).toLocaleLowerCase();
+        const shortVowels = full.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u');
+        return [full, shortVowels, full.replace(/v/g, 'w'), shortVowels.replace(/v/g, 'w'), full.replace(/ksh/g, 'x'), shortVowels.replace(/ksh/g, 'x')].join(' ');
+      });
+      return values.concat(romanized).join(' ');
+    }
+
+    function matchesQuery(plant, terms) {
+      const text = normalize(searchText(plant));
+      return terms.every(function (term) { return text.includes(term); });
+    }
+
+    function addText(parent, tagName, value, className) {
+      const node = document.createElement(tagName);
+      if (className) node.className = className;
+      node.textContent = value || '—';
+      parent.appendChild(node);
+      return node;
+    }
+
+    function closeSuggestions() {
+      suggestionsBox.classList.remove('open');
+      suggestionsBox.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activeSuggestion = -1;
+    }
+
+    function showSuggestions() {
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      suggestionsBox.replaceChildren();
+      suggestions = [];
+      activeSuggestion = -1;
+      if (!terms.length || !plants.length) { closeSuggestions(); return; }
+
+      suggestions = plants.filter(function (plant) { return matchesQuery(plant, terms); }).slice(0, 8);
+      if (!suggestions.length) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'No suggestions found';
+        suggestionsBox.appendChild(empty);
+      } else {
+        suggestions.forEach(function (plant, index) {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'suggestion';
+          option.id = 'plant-suggestion-' + index;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', 'false');
+          const name = document.createElement('span');
+          name.className = 'suggestion-name';
+          name.textContent = plant.hindiName || plant.english || plant.latin || 'Plant';
+          option.appendChild(name);
+          const subtitle = document.createElement('span');
+          subtitle.className = 'suggestion-sub';
+          subtitle.textContent = [plant.english, plant.latin].filter(Boolean).join(' · ');
+          option.appendChild(subtitle);
+          option.addEventListener('mousedown', function (event) { event.preventDefault(); });
+          option.addEventListener('click', function () { selectSuggestion(index); });
+          suggestionsBox.appendChild(option);
+        });
+      }
+      suggestionsBox.classList.add('open');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function setActiveSuggestion(index) {
+      if (!suggestions.length) return;
+      activeSuggestion = (index + suggestions.length) % suggestions.length;
+      Array.from(suggestionsBox.querySelectorAll('.suggestion')).forEach(function (option, i) {
+        const active = i === activeSuggestion;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      input.setAttribute('aria-activedescendant', 'plant-suggestion-' + activeSuggestion);
+    }
+
+    function selectSuggestion(index) {
+      const plant = suggestions[index];
+      if (!plant) return;
+      input.value = plant.hindiName || plant.english || plant.latin || '';
+      input.blur();
+      closeSuggestions();
+      displayResults([plant]);
+    }
+
+    function displayResults(matches) {
+      results.replaceChildren();
+      if (!matches.length) {
+        status.textContent = 'No matching plant found. Try another spelling or search term.';
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No plant matched that search. Try another name or detail.';
+        results.appendChild(empty);
+        return;
+      }
+      status.textContent = matches.length === 1 ? '1 plant found.' : matches.length + ' plants found.';
+      matches.forEach(function (plant) {
+        const card = document.createElement('article');
+        card.className = 'plant-card';
+        const heading = document.createElement('div');
+        heading.className = 'plant-head';
+        const nameBlock = document.createElement('div');
+        addText(nameBlock, 'h2', plant.hindiName || plant.english || 'Plant');
+        addText(nameBlock, 'p', plant.latin, 'latin');
+        heading.appendChild(nameBlock);
+        addText(heading, 'span', 'No. ' + (plant.id || '—'), 'plant-id');
+        card.appendChild(heading);
+        const details = document.createElement('dl');
+        details.className = 'details';
+        fieldLabels.forEach(function (entry) {
+          const key = entry[0], label = entry[1], value = plant[key];
+          if (!value) return;
+          const item = document.createElement('div');
+          item.className = 'detail';
+          addText(item, 'dt', label);
+          addText(item, 'dd', String(value));
+          details.appendChild(item);
+        });
+        card.appendChild(details);
+        results.appendChild(card);
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      if (!terms.length) return;
+      input.blur();
+      closeSuggestions();
+      button.disabled = true;
+      status.textContent = 'Searching…';
+      displayResults(plants.filter(function (plant) { return matchesQuery(plant, terms); }));
+      button.disabled = false;
+    });
+
+    input.addEventListener('input', function () {
+      results.replaceChildren();
+      if (!input.value.trim()) {
+        closeSuggestions();
+        status.textContent = plants.length ? 'Start typing to see matching plants.' : 'No plant records loaded yet — paste your script data to populate records.';
+        return;
+      }
+      showSuggestions();
+      status.textContent = suggestions.length ? 'Choose a suggestion or press Search.' : 'Keep typing or press Search to check this term.';
+    });
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown' && suggestions.length) { event.preventDefault(); setActiveSuggestion(activeSuggestion + 1); }
+      else if (event.key === 'ArrowUp' && suggestions.length) { event.preventDefault(); setActiveSuggestion(activeSuggestion <= 0 ? suggestions.length - 1 : activeSuggestion - 1); }
+      else if (event.key === 'Enter' && activeSuggestion >= 0 && suggestions.length) { event.preventDefault(); selectSuggestion(activeSuggestion); }
+      else if (event.key === 'Escape') closeSuggestions();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!form.contains(event.target)) closeSuggestions();
+    });
+
+    function loadPlantRecords() {
+      try {
+        if (typeof getDrugPlants === 'function') {
+          return getDrugPlants();
+        }
+        if (Array.isArray(window.DRUG_PLANTS)) {
+          return window.DRUG_PLANTS;
+        }
+        if (Array.isArray(window.PLANTS)) {
+          return window.PLANTS;
+        }
+      } catch (err) {
+        console.error('Error loading plant records:', err);
+      }
+      return [];
+    }
+
+    plants = Array.isArray(loadPlantRecords()) ? loadPlantRecords() : [];
+    status.textContent = plants.length
+      ? 'Start typing to see matching plants.'
+      : 'No plant records loaded yet — paste your script data to populate records.';
+  </script>
 </body>
 </html>
